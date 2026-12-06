@@ -1,134 +1,170 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.gstatic.com; connect-src https://*.googleapis.com https://accounts.google.com https://*.googleusercontent.com; frame-src https://accounts.google.com; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#ffffff">
 <title>Forever Cell · Reparaciones</title>
 <style>
-:root{--azul:#1f6feb;--txt:#0f172a;--txt2:#475569;--txt3:#7b879c;--borde:#dbe2ee;--fondo:#f1f4fa;--rojo:#d11a1a}
-*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html{background:var(--fondo)}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--fondo);overflow-x:hidden}
-svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+:root{--az:#2b5cff;--az2:#1d4ed8;--tx:#0b0c10;--tx2:#6b7280;--tx3:#a1a5ad;--lb:#374151;--gr:#f3f4f6;--gr2:#f7f8fa;--bd:#ececef;--bd2:#e4e5e8;--ro:#dc2626;--na:#c2410c;--ve:#15803d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{background:#fff}html.gris{background:var(--gr2)}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .gira{animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
-header{position:relative;display:flex;align-items:center;gap:14px;height:calc(86px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 26px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 86' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2310243a'/><stop offset='.5' stop-color='%23081a34'/><stop offset='1' stop-color='%2304122a'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%232a6ff0' stop-opacity='0'/><stop offset='1' stop-color='%232a6ff0' stop-opacity='.55'/></linearGradient></defs><rect width='400' height='86' fill='url(%23g)'/><path d='M226 0C292 6 356 26 400 58V0Z' fill='%233b7bea' fill-opacity='.13'/><path d='M120 63Q285 57 400 42V55Z' fill='url(%23b)'/><path d='M0 86C1 74 11 67 42 65L400 55V86Z' fill='%23f1f4fa'/></svg>") no-repeat center/100% 100%}
-#hl{height:44px;width:auto;max-width:72px;object-fit:contain;display:block;flex:none;mix-blend-mode:screen}
-.vsep{width:1.5px;height:40px;flex:none;border-radius:1px;background:rgba(255,255,255,.75)}
-.tit{flex:1;min-width:0}
-.marca{color:#fff;font-weight:800;font-size:19px;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.marca.dos{white-space:normal;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.marca .ac{color:#6ea8ff}
-#hb{width:42px;height:42px;flex:none;border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-#hb svg.i{width:22px;height:22px}
-main{padding:2px 14px 132px;max-width:640px;margin:auto}
-.card{background:#fff;border:1px solid #edf1f7;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 16px rgba(20,40,90,.06)}
-.card,.vacio,#toast{overflow-wrap:anywhere}
-.sec{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:800;color:var(--txt);margin:0 0 4px}
-.sec svg.i{width:22px;height:22px;color:var(--azul)}
-.sec .cnt{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--txt2);background:#eef1f7;padding:3px 10px;border-radius:999px}
-.sec .cnt:empty{display:none}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--txt2)}
-input,textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--borde);border-radius:13px;background:#f8faff;color:var(--txt);outline:none;transition:border-color .15s,box-shadow .15s}
-input::placeholder,textarea::placeholder{color:#94a0b5}
-input:focus,textarea:focus,select:focus{border-color:var(--azul);background:#fff;box-shadow:0 0 0 3px rgba(31,111,235,.15)}
-input[readonly]{background:#eef1f6;color:var(--txt2)}
-select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6feb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
-textarea{min-height:76px;resize:vertical}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:12px 0 0;padding:14px;border:0;border-radius:15px;font:700 15px system-ui,-apple-system,Roboto,Arial,sans-serif;color:#fff;text-decoration:none;text-align:center;background:linear-gradient(90deg,#2a7bf5,#0b5be4);box-shadow:0 6px 14px rgba(11,87,217,.22);cursor:pointer}
-.btn svg.i{width:19px;height:19px}
-.btn.s{background:#fff;color:var(--txt);border:1px solid var(--borde);box-shadow:0 1px 2px rgba(20,40,90,.05)}
-.btn.s svg.i{color:var(--azul)}
-.btn.r{background:#fff5f5;color:#c81e1e;border:1px solid #f3c4c4;box-shadow:none}
-.btn.r svg.i{color:#c81e1e}
-.btn.m{padding:12px 6px;font-size:13.5px;gap:6px}
-.btn:disabled{opacity:.55}
-.btn:active,.nueva:active,.it:active,#hb:active,.back:active,.filtro:active,.fbtn:active,.op:active{transform:scale(.985)}
 .oculto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-.nueva{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:0;border-radius:25px;color:#fff;font:700 18.5px system-ui,-apple-system,Roboto,Arial,sans-serif;background:radial-gradient(150px 70px at 86% 22%,rgba(255,255,255,.3),transparent 70%),linear-gradient(90deg,#2a7bf5,#0b5be4 45%,#0a56d6 80%,#1667ee);box-shadow:0 8px 20px rgba(11,87,217,.3),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer}
-.nueva svg.i{width:24px;height:24px;stroke-width:2.6}
-.bus{display:flex;align-items:center;gap:6px;margin:14px 0 16px}
-.buscar{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;border-radius:24px;background:#fff;border:1px solid #e6ebf4;box-shadow:0 4px 14px rgba(20,40,90,.06)}
-.buscar svg.i{width:22px;height:22px;color:#1e293b}
-.buscar input{flex:1;min-width:0;border:0;background:transparent;padding:0;height:100%;font-size:15.5px;box-shadow:none;border-radius:0;-webkit-appearance:none;appearance:none}
-.buscar input:focus{background:transparent;box-shadow:none}
-.fbtn{position:relative;width:46px;height:46px;flex:none;border:0;background:transparent;color:var(--txt);display:flex;align-items:center;justify-content:center;border-radius:14px;padding:0;cursor:pointer}
-.fbtn svg.i{width:27px;height:27px;stroke-width:2.4}
-.fbtn.act{background:#e5eefe;color:#1d4ed8}
-.fbtn.act::after{content:'';position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--azul);box-shadow:0 0 0 2px #e5eefe}
-.it{position:relative;display:flex;align-items:center;gap:10px;padding:13px 10px 13px 12px;margin-bottom:12px;border-radius:20px;background:#fff;border:1px solid #edf1f7;box-shadow:0 6px 16px rgba(20,40,90,.07),0 1px 2px rgba(20,40,90,.04);cursor:pointer;overflow:hidden}
-.it::before,.it::after{content:'';position:absolute;left:0;width:30px;height:30px;pointer-events:none;border:0 solid #2f74ee}
-.it::before{top:0;border-left-width:5px;border-top-width:5px;border-top-left-radius:19px;-webkit-mask:linear-gradient(135deg,#000 34%,transparent 68%);mask:linear-gradient(135deg,#000 34%,transparent 68%)}
-.it::after{bottom:0;border-left-width:5px;border-bottom-width:5px;border-bottom-left-radius:19px;-webkit-mask:linear-gradient(45deg,#000 34%,transparent 68%);mask:linear-gradient(45deg,#000 34%,transparent 68%)}
-.it-i{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#e4e9f4;color:#131c33}.it-i svg.i{width:22px;height:22px}
-.it-c{flex:1;min-width:0;border-left:1px solid #e3e8f0;padding-left:11px}
-.it-t{font-weight:800;font-size:16px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it-s{font-size:13px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it-m{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:7px;overflow:hidden}
-.adeudo{font-size:13.5px;color:#334155;white-space:nowrap;border-left:1px solid #cfd6e2;padding-left:8px;margin-left:-1px;line-height:22px}.adeudo b{font-size:15.5px;font-weight:800;color:var(--txt)}
-.rojo{color:var(--rojo)!important}
-.it-g{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#eef1f7;color:#1e293b}.it-g svg.i{width:17px;height:17px;stroke-width:2.4}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-weight:700;font-size:12px;line-height:18px;white-space:nowrap;flex:none}
-.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.e0{background:#dbe8fe;color:#1d4ed8}.e1{background:#fdf0d5;color:#b45309}.e2{background:#ece6fd;color:#6d28d9}.e3{background:#dcf7e6;color:#15803d}.e4{background:#fde4e4;color:#b91c1c}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.filtro{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#e5eefe;border:1px solid #c9dbfb;color:#1d4ed8;font:700 13px system-ui,-apple-system,Roboto,Arial,sans-serif;cursor:pointer}.filtro svg.i{width:16px;height:16px}
-.vacio{text-align:center;padding:34px 18px;color:#64748b}.vacio>svg.i{width:46px;height:46px;color:var(--azul)}.vacio b{display:block;color:var(--txt);font-size:17px;margin:10px 0 4px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:none;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(20,40,90,.09);padding:10px 4px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;min-width:0;border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#1e293b;font:600 12.5px system-ui,-apple-system,Roboto,Arial,sans-serif;cursor:pointer}
-nav button:active{opacity:.6}
-nav button svg.i{width:24px;height:24px;color:#16213a}
-nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav .ul{display:block;width:30px;height:3px;border-radius:2px;margin-top:1px}
-nav .n{min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#d6dce8;color:#1e293b;font-size:11.5px;font-weight:700;line-height:20px;text-align:center}
-nav .on svg.i{color:var(--azul)}nav .on svg .f{fill:currentColor}nav .on svg .k{stroke:#fff}
-nav .on .ul{background:var(--azul)}nav .on .n{background:var(--azul);color:#fff}
-nav .cn svg.i{color:#dc2626}
-.top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-.back{width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e3e8f1;color:var(--txt);padding:0;box-shadow:0 2px 6px rgba(20,40,90,.06);cursor:pointer}.back svg.i{width:24px;height:24px}
-.top-t{flex:1;min-width:0}.top-t b{display:block;font-size:20px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fecha{display:flex;align-items:center;gap:6px;color:#64748b;font-size:13.5px;margin-top:3px}.fecha svg.i{width:15px;height:15px;color:var(--azul)}
-.rest{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:13px 14px;border-radius:14px;background:#f4f7fc;border:1px solid #e3e8f1;font-weight:700;color:var(--txt2)}.rest b{font-size:20px;color:var(--txt)}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ph:empty{display:none}
-.ph img{width:100%;height:100px;object-fit:cover;border-radius:12px;background:#eef1f6;border:1px solid #e3e8f1;display:block;cursor:pointer}
+/* ----- Encabezado (lista e inicio de sesión) ----- */
+header{display:none;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
+header.on{display:flex}
+.logo{width:36px;height:36px;flex:none;border-radius:10px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo.xl{width:64px;height:64px;border-radius:14px}
+.marca{flex:1;min-width:0;font-weight:600;font-size:17px;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marca.dos{white-space:normal;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.marca .ac{color:var(--az)}
+.ib,.back{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--bd);background:#fff;color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.back{border-radius:13px}
+.ib svg.i,.back svg.i{width:22px;height:22px}
+/* ----- Página ----- */
+main{max-width:640px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:1.15;margin:22px 0 4px;overflow-wrap:anywhere}
+h2{font-size:21px;font-weight:700;margin:14px 0 4px}
+.sub{display:flex;align-items:center;gap:6px;margin:0;color:var(--tx2);font-size:14px}
+.sub svg.i{width:16px;height:16px}
+.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.tt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.tt>div{min-width:0}.tt .pill{margin-bottom:6px}
+/* ----- Buscador, filtros y lista ----- */
+.bus{display:flex;gap:8px;margin:20px 0 14px}
+.buscar{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:var(--gr);cursor:text}
+.buscar svg.i{color:var(--tx2)}
+.buscar input{flex:1;min-width:0;height:100%;border:0;padding:0;background:transparent;font-size:15px;color:var(--tx);outline:none;-webkit-appearance:none;appearance:none}
+.buscar input::placeholder{color:var(--tx2)}
+.fbtn{position:relative;width:48px;height:48px;flex:none;border:0;border-radius:14px;background:var(--gr);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.fbtn.act{background:#ebf1ff;color:var(--az2)}
+.fbtn.act::after{content:'';position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--az)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--bd2);background:#fff;color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip b{font-weight:500;color:var(--tx2)}
+.chip.on{background:#0c0d12;border-color:#0c0d12;color:#fff}.chip.on b{color:rgba(255,255,255,.72)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.tags:empty{display:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:0;border-radius:999px;background:#ebf1ff;color:var(--az2);font-size:13.5px;font-weight:600;cursor:pointer}
+.tag svg.i{width:15px;height:15px}
+.lst{margin-top:8px}
+.it{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f0f0f2;cursor:pointer}
+.it:last-child{border-bottom:0}
+.it-i{width:44px;height:44px;flex:none;border-radius:12px;background:var(--gr);color:var(--lb);display:flex;align-items:center;justify-content:center}
+.it-c{flex:1;min-width:0}
+.it-t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-s{margin-top:3px;color:var(--tx2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-d{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:46%}
+.adeudo{font-size:13px;color:var(--tx2);white-space:nowrap}.adeudo.debe{color:var(--na);font-weight:700}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.e0{background:#ebf1ff;color:#1d4ed8}.e1{background:#fff3e0;color:#b45309}.e2{background:#f1ebff;color:#6d28d9}.e3{background:#e6f6ec;color:#15803d}.e4{background:#fdecec;color:#b91c1c}
+.vacio{text-align:center;padding:48px 16px;color:var(--tx2);font-size:15px;line-height:1.45}
+.vacio>svg.i{width:40px;height:40px;color:var(--tx3)}
+.vacio b{display:block;color:var(--tx);font-size:17px;margin:12px 0 4px}
+.vacio .btn{max-width:260px;margin:18px auto 0}
+/* ----- Botón flotante "Nueva orden" ----- */
+.fab{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:20;transform:translateX(-50%);display:none;align-items:center;gap:10px;height:56px;padding:0 28px 0 22px;border:0;border-radius:999px;background:var(--az);color:#fff;font-size:16.5px;font-weight:700;white-space:nowrap;box-shadow:0 12px 28px rgba(43,92,255,.3),0 2px 6px rgba(43,92,255,.2);cursor:pointer}
+.fab.on{display:inline-flex}
+.fab svg.i{width:22px;height:22px;stroke-width:2.2}
+.fab:active{transform:translateX(-50%) scale(.97)}
+/* ----- Tarjetas y formularios ----- */
+.lbl{display:flex;align-items:center;gap:8px;margin:26px 4px 8px;font-size:13px;font-weight:600;color:var(--tx2)}
+.lbl .cnt{margin-left:auto;font-weight:500}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px;overflow-wrap:anywhere}
+.card>:first-child{margin-top:0!important}
+label.f{display:block;margin:18px 0 8px;font-size:13.5px;font-weight:500;color:var(--lb)}
+.tenue{font-weight:400;color:var(--tx2)}
+input,textarea,select{width:100%;font-size:15.5px;padding:13px 14px;border:1px solid #edeef1;border-radius:12px;background:var(--gr2);color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+input::placeholder,textarea::placeholder{color:var(--tx3)}
+input:focus,textarea:focus,select:focus{border-color:var(--az);background:#fff;box-shadow:0 0 0 3px rgba(43,92,255,.14)}
+input[readonly]{color:var(--tx2)}
+textarea{min-height:84px;resize:vertical;line-height:1.4}
+select{-webkit-appearance:none;appearance:none;padding-right:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center;background-size:20px}
+.hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--tx2)}
+.hint a,.ver a{color:var(--az)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:18px;padding:12px 16px;border:0;border-radius:14px;background:var(--az);color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.btn.s{min-height:48px;background:#fff;color:var(--tx);border:1px solid var(--bd2);font-size:15px;font-weight:600}
+.btn.g{min-height:48px;background:var(--gr);color:var(--tx);font-size:14.5px;font-weight:600}
+.btn.r{min-height:48px;background:#fff;color:var(--ro);border:1px solid #f6d5d5;font-size:15px;font-weight:600}
+.btn:disabled{opacity:.55}
+.btn svg.i{width:20px;height:20px}
+.row .btn{margin-top:10px}
+.row .btn,.fotos .btn{padding-left:8px;padding-right:8px;gap:6px;font-size:14px;line-height:1.2}
+.mini{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--gr);color:var(--tx);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;flex:none}
+.mini svg.i{width:16px;height:16px}
+.u .mini{padding:0 12px}
+.mini.r{background:transparent;color:var(--ro)}
+.btn:active,.mini:active,.chip:active,.it:active,.ib:active,.back:active,.fbtn:active,.op:active,.lnk:active,.tag:active{opacity:.72}
+/* ----- Ajustes ----- */
+.u{display:flex;align-items:center;gap:12px;min-width:0}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background:#ebf1ff;color:var(--az2);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.u-c{flex:1;min-width:0}
+.u-c b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-c b.n{font-weight:500}
+.u-c span{display:block;margin-top:1px;font-size:13px;color:var(--tx2)}
+.sep{height:1px;background:#f0f0f2;margin:16px -18px}
+.lnk{display:flex;align-items:center;gap:12px;width:100%;padding:2px 0;border:0;background:none;color:var(--tx);font-size:15px;text-align:left;cursor:pointer}
+.lnk .chv{margin-left:auto;color:var(--tx3);width:18px;height:18px}
+.lg-row{display:flex;align-items:flex-start;gap:16px}
+.lg-row b{display:block;font-size:15px;font-weight:700;margin-top:2px}
+.lg-row p{margin:3px 0 10px;font-size:13px;color:var(--tx2);line-height:1.4}
+.lg-row .bt{display:flex;gap:6px;flex-wrap:wrap}
+.prev{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px dashed #d6d8dd;border-radius:14px}
+.ico-v,.ico-g{width:40px;height:40px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.ico-v{background:#e6f6ec;color:var(--ve)}.ico-g{background:var(--gr);color:var(--lb)}
+.ver{text-align:center;font-size:12.5px;color:var(--tx3);margin:26px 0 0}
+/* ----- Orden ----- */
+.rest{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--gr2);font-weight:600;color:var(--lb)}
+.rest b{font-size:19px;color:var(--tx)}
+.rojo{color:var(--na)!important}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.ph:empty{display:none}
 .ph div{position:relative}
-.x{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:#e02424;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}.x svg.i{width:15px;height:15px;stroke-width:3}
-.fotos{display:flex;gap:10px}.fotos>*{flex:1;min-width:0}
+.ph img{display:block;width:100%;height:100px;object-fit:cover;border-radius:12px;background:var(--gr);cursor:pointer}
+@supports (aspect-ratio:1){.ph img{height:auto;aspect-ratio:1}}
+.x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(11,12,16,.75);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.x svg.i{width:14px;height:14px;stroke-width:2.6}
+.fotos{display:flex;gap:10px}.fotos>*{flex:1;min-width:0}.fotos .btn{margin-top:0}
 label.btn{margin-bottom:0}
-.nota{font-size:12.5px;color:var(--txt3);margin:10px 0 0;line-height:1.45}
-.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.acc .btn{flex-direction:column;margin:0;padding:12px 4px;gap:6px;font-size:13px}.acc .btn svg.i{width:23px;height:23px}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#msg{font-weight:700;color:#1d4ed8;margin-top:12px;overflow-wrap:anywhere;text-align:center}#msg.err{color:#c81e1e}#msg:empty{display:none}
-.login{text-align:center;padding:28px 20px 24px;margin-top:10px}
-.login .ico{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:#e5eefe;color:var(--azul)}.login .ico svg.i{width:34px;height:34px}
-.login h2{margin:0;font-size:22px}
-.login .sub{color:#64748b;margin:8px 0 22px;line-height:1.45}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 16px;border:1px solid var(--borde);border-radius:26px;background:#fff;color:#1f1f1f;font:600 16px system-ui,-apple-system,Roboto,Arial,sans-serif;box-shadow:0 4px 12px rgba(20,40,90,.08);cursor:pointer}.gbtn svg{width:20px;height:20px;flex:none}
-.peq{font-size:12.5px;color:var(--txt3);line-height:1.55}.peq a,.aj a{color:var(--azul);word-break:break-all}
-.aj p{margin:8px 0;color:var(--txt2)}
-.prev{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#10243a,#06152d);overflow:hidden}
-.prev .lgw img{height:40px;width:auto;max-width:66px;object-fit:contain;display:block;mix-blend-mode:screen}
-.listo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 16px}
-.ok{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dcf7e6;color:#15803d}.ok svg.i{width:40px;height:40px;stroke-width:2.6}
-.listo h3{margin:14px 0 4px;font-size:21px}
-.hoja{background:#fff!important;color:#000;border:1px solid #dfe5ef!important;padding:0!important;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,90,.1)}
-@media screen{.hoja.tk{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:10px 12px!important;border-radius:6px}}
-.patc{width:92%;max-width:360px;text-align:center;padding:16px;border-radius:22px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.patc .sec{justify-content:center}
-.patc canvas{display:block;touch-action:none;background:#f2f6fb;border-radius:14px;margin:12px auto 0;width:100%;max-width:300px;height:auto}
-.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(10,20,40,.45);display:flex;align-items:flex-end;justify-content:center}
-.sh{width:100%;max-width:640px;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
-.sh-bar{width:42px;height:5px;border-radius:3px;background:#d5dbe6;margin:0 auto 14px}
-.op{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin-top:8px;border:1px solid var(--borde);border-radius:14px;background:#fff;color:var(--txt);font:600 15px system-ui,-apple-system,Roboto,Arial,sans-serif;text-align:left;cursor:pointer}
-.op::before{content:'';width:20px;height:20px;border-radius:50%;border:2px solid #b6c2d6;flex:none}
-.op.on{border-color:var(--azul);background:#f0f5ff;color:#1d4ed8}.op.on::before{border:6px solid var(--azul)}
-#toast{position:fixed;left:50%;bottom:122px;transform:translateX(-50%);background:#0f1d36;color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;z-index:300;display:none;max-width:90%;text-align:center;box-shadow:0 10px 28px rgba(15,29,54,.3)}
-@media (max-width:380px){header{gap:10px;padding-left:12px;padding-right:12px}#hl{height:38px}.vsep{height:34px}#hb{width:40px;height:40px}.it{gap:8px;padding:12px 9px 12px 11px}.it-i{width:38px;height:38px}.it-i svg.i{width:19px;height:19px}.it-c{padding-left:9px}.it-t{font-size:15px}.it-s{font-size:12.5px}.it-m{gap:6px 7px}.pill{font-size:11.5px;padding:3px 8px 3px 7px;gap:5px}.adeudo{font-size:13px;padding-left:7px}.adeudo b{font-size:15px}.it-g{width:26px;height:26px}.it-g svg.i{width:15px;height:15px}nav button{font-size:11.5px}.fotos .btn{font-size:13px}.buscar{padding:0 14px;gap:10px}.buscar input{font-size:14.5px}}
-@media print{html,body{background:#fff!important;color:#000!important;min-height:0!important}header,nav,.noprint,#toast,.sheet{display:none!important}main{padding:0!important;max-width:none!important;margin:0!important}.card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;width:auto!important}}
+.acc3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acc3 .btn{flex-direction:column;gap:6px;margin:0;padding:12px 4px;font-size:13.5px}
+.acc3 .btn svg.i{width:22px;height:22px}
+#msg{margin-top:14px;text-align:center;font-weight:600;color:var(--az2);overflow-wrap:anywhere}#msg.err{color:var(--ro)}#msg:empty{display:none}
+/* ----- Inicio de sesión y orden guardada ----- */
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:52px;margin-top:26px;border:1px solid var(--bd2);border-radius:14px;background:#fff;color:#1f1f1f;font-size:15.5px;font-weight:600;cursor:pointer}
+.gbtn svg{width:20px;height:20px;flex:none}
+.listo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 18px}
+.ok{width:64px;height:64px;border-radius:50%;background:#e6f6ec;color:var(--ve);display:flex;align-items:center;justify-content:center}
+.ok svg.i{width:32px;height:32px;stroke-width:2.4}
+/* ----- Vista previa de impresión ----- */
+#prv{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--gr2)}
+#prv .pw{max-width:640px;margin:0 auto;padding:0 20px calc(28px + env(safe-area-inset-bottom))}
+.hoja{margin-top:18px;background:#fff;color:#000;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+@media screen{.hoja.tk{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:10px 12px}}
+/* ----- Ventanas: ordenar/filtrar y patrón ----- */
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(11,12,16,.4);display:flex;align-items:flex-end;justify-content:center}
+.sh{width:100%;max-width:640px;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
+.sh-bar{width:40px;height:5px;border-radius:3px;background:#dfe1e5;margin:0 auto 14px}
+.sh h3,.patc h3{margin:0;font-size:19px;font-weight:700}
+.op{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin-top:8px;padding:0 14px;border:1px solid var(--bd2);border-radius:14px;background:#fff;color:var(--tx);font-size:15.5px;font-weight:500;text-align:left;cursor:pointer}
+.op::before{content:'';width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #c6c9cf}
+.op.on{border-color:var(--az);background:#f5f8ff}.op.on::before{border:6px solid var(--az)}
+.patc{width:92%;max-width:360px;padding:20px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.patc h3{display:flex;align-items:center;justify-content:center;gap:8px}
+.patc canvas{display:block;width:100%;max-width:300px;height:auto;margin:14px auto 0;border-radius:14px;background:var(--gr2);touch-action:none}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:300;transform:translateX(-50%);display:none;max-width:90%;padding:11px 18px;border-radius:14px;background:#0b0c10;color:#fff;font-size:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);overflow-wrap:anywhere}
+@media (max-width:370px){main,header{padding-left:16px;padding-right:16px}.chips{margin:0 -16px;padding:0 16px 4px}h1{font-size:27px}.it{gap:12px}.it-t{font-size:14.5px}.it-s,.adeudo{font-size:12.5px}.pill{font-size:11.5px;padding:0 8px}.card{padding:16px}.sep{margin:16px -16px}.fab{font-size:16px;height:52px}#prv .pw{padding-left:16px;padding-right:16px}}
+@media print{html,body{background:#fff!important;overflow:visible!important;min-height:0!important}header,main,.fab,#toast,.sheet,.noprint{display:none!important}#prv{position:static!important;overflow:visible!important;background:#fff!important}#prv .pw{max-width:none!important;padding:0!important;margin:0!important}.hoja{margin:0!important;border:0!important;border-radius:0!important;padding:0!important;width:auto!important}}
 </style></head><body>
-<header><img id="hl" alt=""><div class="vsep"></div><div class="tit"><div class="marca" id="ht">Forevercell garantía 15 días</div></div><button id="hb" onclick="ajustes()" aria-label="Ajustes"></button></header>
-<main id="app"></main><nav id="nav"></nav><div id="toast"></div>
+<header id=hdr><div class=logo><img id=hl alt=""></div><div class=marca id=ht></div><button class=ib id=hb onclick="ajustes()" aria-label="Ajustes"></button></header>
+<main id=app></main>
+<button class=fab id=fab onclick="abrir()" aria-label="Nueva orden"></button>
+<div id=toast role=status></div>
 <script>
 // =====================================================================
 //  FOREVER CELL · Control de reparaciones
@@ -156,18 +192,15 @@ const GSVG='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71
 // ===== Íconos (dibujados en SVG: se ven nítidos en cualquier celular) =====
 const ICO={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>',
- shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  chev:'<path d="m9 18 6-6-6-6"/>',
  back:'<path d="m15 18-6-6 6-6"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>',
- wrench:'<path class="f" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
  ban:'<circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/>',
- cel:'<rect x="6.5" y="3" width="11" height="18" rx="2.4"/>',
+ cel:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18h2"/>',
  fil:'<path d="M4 7h16M7 12h10M10 17h4"/>',
- casa:'<path class="f" d="M3.5 10.2 12 3.2l8.5 7v9.3a1.3 1.3 0 0 1-1.3 1.3h-4.6v-6.2H9.4v6.2H4.8a1.3 1.3 0 0 1-1.3-1.3z"/>',
- listo:'<rect class="f" x="3.5" y="3.5" width="17" height="17" rx="4"/><path class="k" d="m8.2 12.3 2.6 2.6 5-5.6"/>',
- cubo:'<path class="f" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path class="k" d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+ cubo:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -188,17 +221,18 @@ const ICO={
  check:'<path d="M20 6 9 17l-5-5"/>',
  send:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
- store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/>',
  sheet:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ ext:'<path d="M7 17 17 7M8 7h9v9"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
- info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'
 };
 const ic=(n,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||''}</svg>`;
-// Estado → [color de la etiqueta, ícono del menú, nombre corto]
-const SI={'Recibido':['e0','casa','Recibido'],'En reparación':['e1','wrench','Reparando'],'Listo para entregar':['e2','listo','Listo'],'Entregado':['e3','cubo','Entregado'],'Cancelado':['e4','ban','Cancelado']};
-const pill=s=>{const x=SI[s]||['e0','casa',s||'Recibido'];return `<span class="pill ${x[0]}"><i></i>${E(x[2])}</span>`};
+const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+// Estado → [color de la etiqueta, ícono, nombre corto]
+const SI={'Recibido':['e0','inbox','Recibido'],'En reparación':['e1','wrench','Reparando'],'Listo para entregar':['e2','check','Listo'],'Entregado':['e3','cubo','Entregado'],'Cancelado':['e4','ban','Cancelado']};
+const pill=s=>{const x=own(SI,s)?SI[s]:['e0','inbox',s||'Recibido'];return `<span class="pill ${x[0]}">${E(x[2])}</span>`};
 // Título del taller con una parte en otro color (en "Forevercell garantía 15 días" se resalta "15 días").
 // La parte en color se cambia en ⚙️ Ajustes; si no se ha elegido, se busca sola al final del título.
 function taller(c){c=c||CFG;const n=String(c.titulo||'').trim()||TALLER;let a=c.acento;
@@ -206,16 +240,32 @@ function taller(c){c=c||CFG;const n=String(c.titulo||'').trim()||TALLER;let a=c.
  return{n,a:String(a||'').trim()}}
 function marca(t){const n=t.n,a=t.a,i=a?n.toLowerCase().lastIndexOf(a.toLowerCase()):-1;return i<0?E(n):E(n.slice(0,i))+'<span class=ac>'+E(n.slice(i,i+a.length))+'</span>'+E(n.slice(i+a.length))}
 // Si el título es largo, se achica la letra para que quepa en una línea; si aun así no cabe, usa dos líneas
-function ajustaMarca(){document.querySelectorAll('.marca').forEach(el=>{if(!el.clientWidth)return;el.classList.remove('dos');el.style.fontSize='';let s=parseFloat(getComputedStyle(el).fontSize)||19;const min=Math.max(13,s*.72);while(el.scrollWidth>el.clientWidth+1&&s>min){s-=.5;el.style.fontSize=s+'px'}if(el.scrollWidth>el.clientWidth+1){el.style.fontSize='';el.classList.add('dos')}})}
+function ajustaMarca(){document.querySelectorAll('.marca').forEach(el=>{if(!el.clientWidth)return;el.classList.remove('dos');el.style.fontSize='';let s=parseFloat(getComputedStyle(el).fontSize)||18;const min=Math.max(13,s*.72);while(el.scrollWidth>el.clientWidth+1&&s>min){s-=.5;el.style.fontSize=s+'px'}if(el.scrollWidth>el.clientWidth+1){el.style.fontSize='';el.classList.add('dos')}})}
 const mx=n=>(+n||0).toLocaleString('es-MX',{maximumFractionDigits:2}); // 1500 → 1,500
 
+// ===== Puente con el APK =====
+// APK nuevo: canal seguro "fcNativo" (Android solo lo da a tu página de GitHub y a la copia interna).
+// APK anterior: "ForeverCellAndroid". Esta página funciona con los dos.
+window.FC_PUENTE=2; // el APK nuevo revisa esto para saber que la página de GitHub está actualizada
+const AND=(()=>{const n=window.fcNativo;
+ if(n&&typeof n.postMessage==='function'){
+  n.onmessage=e=>{let r;try{r=JSON.parse(e.data)}catch(_){return}if(r&&r.tipo==='token'&&window.gxNativo)window.gxNativo(String(r.id||''),String(r.token||''),String(r.error||''))};
+  const m=nombre=>(...a)=>n.postMessage(JSON.stringify({m:nombre,a:a.map(x=>String(x??''))}));
+  return{pedirToken:m('pedirToken'),cerrarSesion:m('cerrarSesion'),guardarArchivo:m('guardarArchivo'),abrir:m('abrir'),imprimir:m('imprimir'),aviso:m('aviso'),colorBarras:m('colorBarras')}}
+ return window.ForeverCellAndroid||null})();
+
 // ===== Utilidades =====
-const AND=window.ForeverCellAndroid||null;   // puente con el APK (si existe)
 const $=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const qe=encodeURIComponent;
-const js=s=>{try{const a=JSON.parse(s||'[]');return Array.isArray(a)?a.filter(Boolean):[]}catch(e){return[]}};
+// Seguridad: los IDs de Drive solo llevan letras, números, "-" y "_". Cualquier otra cosa que venga de la hoja se ignora.
+const okId=id=>typeof id==='string'&&/^[\w-]{10,200}$/.test(id);
+const jsRaw=s=>{try{const a=JSON.parse(s||'[]');return Array.isArray(a)?a.filter(Boolean):[]}catch(e){return[]}};
+const js=s=>jsRaw(s).filter(okId);
+// Seguridad: el logo solo se acepta si de verdad es una imagen (data:image/...;base64)
+const okImg=u=>typeof u==='string'&&u.length<4e6&&/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);
+const logoOk=()=>okImg(CFG.logo)?CFG.logo:'';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const cl=(s,n)=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').slice(0,n);
 const mny=x=>{const n=parseFloat(x);return isFinite(n)&&n>=0&&n<1e7?String(Math.round(n*100)/100):'0'};
@@ -226,12 +276,14 @@ const serialAFecha=n=>{const d=new Date(Math.round((n-25569)*864e5)),p=x=>String
 const pf=s=>{const m=String(s||'').match(/(\d+)\/(\d+)\/(\d+)/);return m?new Date(+m[3],m[2]-1,+m[1]).getTime():0};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 const aDataURL=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsDataURL(b)});
-const deDataURL=u=>{const[h,d]=u.split(','),bin=atob(d),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'application/octet-stream'})};
 let TT=null;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(TT);TT=setTimeout(()=>e.style.display='none',3500)}
 function aviso(t){if(AND){try{AND.aviso(String(t));return}catch(e){}}toast(t)}
-function abrirUrl(u){u=String(u);if(AND){AND.abrir(u);return}if(/^https?:/.test(u))window.open(u,'_blank');else location.href=u}
+function abrirUrl(u){u=String(u);if(AND){AND.abrir(u);return}if(/^https:/.test(u))window.open(u,'_blank','noopener');else if(/^(tel|sms):/.test(u))location.href=u}
 function imprimir(){if(AND)AND.imprimir();else window.print()}
 if(AND){window.open=u=>{AND.abrir(String(u||''));return null};window.print=()=>AND.imprimir()}
+// Color de la barra de arriba del celular (el APK nuevo la pinta igual que la pantalla)
+let VBAR='#ffffff';
+function barra(c){try{const m=$('meta[name=theme-color]');if(m)m.content=c;if(AND&&typeof AND.colorBarras==='function')AND.colorBarras(c)}catch(e){}}
 
 // ===== Versión automática (cambia sola cuando subes un index.html nuevo a GitHub) =====
 const VER=(s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36).toUpperCase()})(document.currentScript?document.currentScript.textContent:'');
@@ -241,8 +293,10 @@ const ORIGEN=/github\.io$/i.test(location.hostname)?'desde GitHub':location.host
 let EMAIL=ls.get('email',''),TOK=ls.get('tok',{t:'',exp:0});
 const K=k=>k+':'+EMAIL;
 let SS='',SHID=null,CONFID=null,ROWCOUNT=0,ULTIMA=1,ROOT='',RC=[],YA_CONF=false,INFO={hojas:0};
-let SN=0,CFG={},LG='',dirty=false,VIEW=0,FIL='',O={},NEW={in:[],out:[]},R=[],PS=[],STM=null,INTER=false;
-function cargarCuenta(){R=ls.get(K('lst'),[]);CFG=ls.get(K('cfg'),{});SS='';SHID=null;CONFID=null;ROOT='';RC=[];YA_CONF=false;for(const k in METAF)delete METAF[k];hdr()}
+let SN=0,CFG={},LG='',dirty=false,EDIT=false,VIEW=0,FIL='',O={},NEW={in:[],out:[]},R=[],PS=[],STM=null,INTER=false,QV='',HY=0;
+// Al cambiar de cuenta se borra de la memoria todo lo de la cuenta anterior (fotos, PDF, miniaturas)
+function limpiarMemoria(){[META,METAF,MINI,LOCAL,BLOBS].forEach(o=>{for(const k in o)delete o[k]});for(const k in URLS){try{URL.revokeObjectURL(URLS[k])}catch(e){}delete URLS[k]}GRANDE.length=0}
+function cargarCuenta(){R=ls.get(K('lst'),[]);if(!Array.isArray(R))R=[];CFG=ls.get(K('cfg'),{})||{};SS='';SHID=null;CONFID=null;ROOT='';RC=[];YA_CONF=false;QV='';FIL='';limpiarMemoria();hdr()}
 const cache=()=>ls.set(K('lst'),R);
 const papel=()=>String(ls.get('papel','58'))==='80'?80:58; // ancho del rollo de la impresora de tickets (se guarda en cada celular)
 
@@ -303,14 +357,15 @@ let COLA=Promise.resolve();
 function gxPost(body){const fn=typeof body==='function'?body:()=>ESC[body.f](...(body.a||[]));const p=COLA.then(fn);COLA=p.catch(()=>{});return p}
 function gxLeer(q){return LEC[q.f](...(q.a||[]))}
 function api(body,q){return body?gxPost(body):gxLeer(q)}
-const run=(f,...a)=>f==='foto'?foto(...a):LEC[f]?api(null,{f,a}):api({f,a});
+const run=(f,...a)=>f==='foto'?foto(...a):own(LEC,f)?api(null,{f,a}):api({f,a});
 
 // =====================================================================
 //  HOJA DE CÁLCULO (lo mismo que hacía Code.gs)
 // =====================================================================
 const rango=a=>qe(`'${PEST}'!${a}`);
 const col=j=>String.fromCharCode(65+j);
-const hojaMeta=id=>g(SH+id+'?fields='+qe('spreadsheetId,properties.title,sheets.properties(sheetId,title,gridProperties)'));
+const NOEXISTE='No se encontró el archivo en tu Drive (¿se borró o es de otra cuenta?).';
+const hojaMeta=id=>okId(id)?g(SH+id+'?fields='+qe('spreadsheetId,properties.title,sheets.properties(sheetId,title,gridProperties)')):Promise.reject(new Error(NOEXISTE));
 const fmtTexto=shid=>({repeatCell:{range:{sheetId:shid,startColumnIndex:0,endColumnIndex:NC},cell:{userEnteredFormat:{numberFormat:{type:'TEXT'}}},fields:'userEnteredFormat.numberFormat'}});
 async function crearHoja(){
  const s=await g(SH.slice(0,-1),post({properties:{title:HOJA},sheets:[{properties:{title:PEST}}]}));
@@ -319,7 +374,7 @@ async function crearHoja(){
  return s.spreadsheetId}
 // Busca la hoja que ya existe en tu Drive (por nombre, dueño "yo"); solo la crea si no existe.
 async function prepararHoja(){
- let id=ls.get(K('ss'),''),meta=null;
+ let id=ls.get(K('ss'),''),meta=null;if(!okId(id))id='';
  if(id){try{meta=await hojaMeta(id)}catch(e){if(!/No se encontró|negó/.test(e.message))throw e;id=''}}
  if(!id){const r=await g(DR+'?q='+qe(`name='${HOJA}' and mimeType='application/vnd.google-apps.spreadsheet' and 'me' in owners and trashed=false`)+'&orderBy=modifiedTime desc&pageSize=10&fields=files(id,name,modifiedTime)');
   INFO.hojas=r.files.length;id=r.files.length?r.files[0].id:await crearHoja();meta=await hojaMeta(id)}
@@ -348,16 +403,26 @@ async function leerTodo(){
    if(typeof v==='number'&&(j===2||j===18)){const fv=((j===2?fc:fs)[i+1]||[])[0];if(typeof fv==='string'&&/[\/:\-]/.test(fv))v=serialAFecha(v)}
    v=v==null?'':String(v);if(j<NC){raw[j]=v;o[H[j]]=v}}
   o._raw=raw;return o})}
-// Escribe solo las celdas que cambiaron (o una fila nueva al final, como appendRow).
+const colA=async()=>{const r=await g(SH+SS+'/values/'+rango('A1:B')+'?majorDimension=ROWS');return(r.values||[]).map(x=>[String(x[0]??''),String(x[1]??'')])};
+// Escribe solo las celdas que cambiaron. Una orden nueva se AGREGA al final con "append":
+// así, si dos celulares guardan al mismo tiempo, ninguno borra la orden del otro.
 async function put(o){
  const row=H.map(k=>String(o[k]??''));
  if(o._row){const prev=o._raw||[],data=[];let j=0;
   while(j<NC){if(row[j]!==(prev[j]??'')){let k=j;while(k+1<NC&&row[k+1]!==(prev[k+1]??''))k++;data.push({range:`'${PEST}'!${col(j)}${o._row}:${col(k)}${o._row}`,values:[row.slice(j,k+1)]});j=k+1}else j++}
   if(data.length)await g(SH+SS+'/values:batchUpdate',post({valueInputOption:'RAW',data}))}
- else{const n=ULTIMA+1;
-  if(n>ROWCOUNT){await g(SH+SS+':batchUpdate',post({requests:[{appendDimension:{sheetId:SHID,dimension:'ROWS',length:500}}]}));ROWCOUNT+=500}
-  await g(SH+SS+'/values/'+rango(`A${n}:W${n}`)+'?valueInputOption=RAW',post({values:[row]},'PUT'));o._row=n;ULTIMA=n}
+ else{const r=await g(SH+SS+'/values/'+rango('A'+Math.max(1,ULTIMA)+':W')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',post({values:[row]}));
+  const m=String((r&&r.updates&&r.updates.updatedRange)||'').match(/![A-Z]+(\d+)/);
+  if(!m)throw new Error('Google no confirmó en qué fila quedó la orden. Revisa la hoja e intenta de nuevo.');
+  o._row=+m[1];ULTIMA=Math.max(ULTIMA,o._row)}
  o._raw=row}
+// Si otro celular creó una orden con el mismo número al mismo tiempo, esta toma el siguiente número libre.
+async function idUnico(o){
+ const L=await colA(),dup=L.some(([id],i)=>id===o.id&&i+1<o._row);if(!dup)return;
+ const n=Math.max(0,...L.map(([id])=>+id.slice(4)).filter(x=>isFinite(x)))+1,nuevo='ORD-'+String(n).padStart(4,'0');
+ await g(SH+SS+'/values/'+rango('A'+o._row)+'?valueInputOption=RAW',post({values:[[nuevo]]},'PUT'));
+ o.id=nuevo;o._raw[0]=nuevo;
+ if(okId(o.folder))await g(DR+'/'+o.folder+'?fields=id',post({name:nuevo+' - '+o.cliente},'PATCH')).catch(()=>{})}
 const vista=rows=>rows.filter(o=>o.id).reverse().map(o=>{const x=Object.assign({},o);delete x._raw;delete x._row;delete x.token;return x});
 
 // =====================================================================
@@ -366,9 +431,9 @@ const vista=rows=>rows.filter(o=>o.id).reverse().map(o=>{const x=Object.assign({
 async function carpetaRaiz(rows,noCrear){
  if(ROOT)return ROOT;const fija=id=>{ROOT=id;ls.set(K('root'),id);return id};
  const guardada=ls.get(K('root'),'');
- if(guardada){try{const f=await g(DR+'/'+guardada+'?fields=id,trashed');if(!f.trashed)return fija(f.id)}catch(e){}}
- const ult=[...(rows||RC)].reverse().find(o=>o.folder); // la carpeta donde ya están tus órdenes
- if(ult){try{const f=await g(DR+'/'+ult.folder+'?fields=parents');const p=f.parents&&f.parents[0];if(p){const raiz=await g(DR+'/root?fields=id');if(p!==raiz.id){const pf2=await g(DR+'/'+p+'?fields=id,trashed');if(!pf2.trashed)return fija(pf2.id)}}}catch(e){}}
+ if(okId(guardada)){try{const f=await g(DR+'/'+guardada+'?fields=id,trashed');if(!f.trashed)return fija(f.id)}catch(e){}}
+ const ult=[...(rows||RC)].reverse().find(o=>okId(o.folder)); // la carpeta donde ya están tus órdenes
+ if(ult){try{const f=await g(DR+'/'+ult.folder+'?fields=parents');const p=f.parents&&f.parents[0];if(okId(p)){const raiz=await g(DR+'/root?fields=id');if(p!==raiz.id){const pf2=await g(DR+'/'+p+'?fields=id,trashed');if(!pf2.trashed)return fija(pf2.id)}}}catch(e){}}
  const r=await g(DR+'?q='+qe(`name='${CARPETA}' and mimeType='application/vnd.google-apps.folder' and 'me' in owners and trashed=false`)+'&orderBy=modifiedTime desc&pageSize=5&fields=files(id)');
  if(r.files.length)return fija(r.files[0].id);
  if(noCrear)return '';
@@ -379,23 +444,23 @@ async function subirArchivo(blob,meta){
   const body=new Blob(['--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+bd+'\r\nContent-Type: '+mime+'\r\n\r\n',blob,'\r\n--'+bd+'--\r\n']);
   return g(UP+'?uploadType=multipart&fields=id,webViewLink',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body})}
  const r=await g(UP+'?uploadType=resumable&fields=id,webViewLink',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':mime},body:JSON.stringify(meta)},true);
- const loc=r.headers.get('Location')||r.headers.get('location');if(!loc)throw new Error('SIN_LOCATION');
+ const loc=r.headers.get('Location')||r.headers.get('location');if(!loc||!/^https:\/\/[\w.-]+\.googleapis\.com\//.test(loc))throw new Error('SIN_LOCATION');
  return g(loc,{method:'PUT',headers:{'Content-Type':mime},body:blob})}
-const papelera=id=>g(DR+'/'+id+'?fields=id',post({trashed:true},'PATCH'));
+const papelera=id=>okId(id)?g(DR+'/'+id+'?fields=id',post({trashed:true},'PATCH')):Promise.resolve(null);
 const META={},METAF={},MINI={},LOCAL={},BLOBS={},GRANDE=[];
-async function metaCarpeta(folder,forzar){if(!folder||(METAF[folder]&&!forzar))return;METAF[folder]=1;let pt='';
+async function metaCarpeta(folder,forzar){if(!okId(folder)||(METAF[folder]&&!forzar))return;METAF[folder]=1;let pt='';
  do{const r=await g(DR+'?q='+qe(`'${folder}' in parents and trashed=false`)+'&pageSize=200&fields='+qe('nextPageToken,files(id,mimeType,size,description,thumbnailLink)')+(pt?'&pageToken='+qe(pt):''));
   (r.files||[]).forEach(f=>{META[f.id]={thumb:f.thumbnailLink||'',mini:/^[\w-]{20,}$/.test(f.description||'')?f.description:'',mime:f.mimeType||'',size:+f.size||0}});pt=r.nextPageToken}while(pt)}
-async function bajar(id,grande){if(BLOBS[id])return BLOBS[id];const r=await g(DR+'/'+id+'?alt=media',{},true);const b=await r.blob();
+async function bajar(id,grande){if(!okId(id))throw new Error('Archivo no válido');if(BLOBS[id])return BLOBS[id];const r=await g(DR+'/'+id+'?alt=media',{},true);const b=await r.blob();
  if(grande){GRANDE.push(id);if(GRANDE.length>3)delete BLOBS[GRANDE.shift()]}BLOBS[id]=b;return b}
 const URLS={};const objURL=(id,b)=>URLS[id]||(URLS[id]=URL.createObjectURL(b));
 const tamThumb=(t,s)=>t.replace(/=s\d+(-[a-z0-9-]+)?$/i,'')+'=s'+s;
 async function urlMini(id){if(LOCAL[id])return LOCAL[id];if(MINI[id])return objURL('m'+id,MINI[id]);const m=META[id]||{};
  if(m.mini){try{return objURL(m.mini,await bajar(m.mini))}catch(e){}}
- if(m.thumb)return tamThumb(m.thumb,480);
+ if(/^https:\/\//.test(m.thumb))return tamThumb(m.thumb,480);
  return objURL(id,await bajar(id,true))}
 async function urlGrande(id){if(LOCAL[id])return LOCAL[id];const m=META[id]||{};
- if(/heic|heif/i.test(m.mime)&&m.thumb)return tamThumb(m.thumb,2400);
+ if(/heic|heif/i.test(m.mime)&&/^https:\/\//.test(m.thumb))return tamThumb(m.thumb,2400);
  return objURL(id,await bajar(id,true))}
 function pintar(){const L=[...document.querySelectorAll('img[data-f]:not([data-ok])')];if(!L.length)return;L.forEach(i=>i.dataset.ok=1);const folder=O.folder;
  (async()=>{try{await metaCarpeta(folder)}catch(e){}let k=0;const w=async()=>{while(k<L.length){const im=L[k++];try{im.src=await urlMini(im.dataset.f)}catch(e){im.alt='sin foto'}}};await Promise.all([w(),w(),w(),w()])})()}
@@ -407,11 +472,12 @@ const img=(id,extra)=>`<img data-f="${E(id)}" alt="" ${extra||''}>`;
 async function lista(){const rows=await leerTodo();RC=rows;return vista(rows)}
 async function guardar(d){
  const rows=await leerTodo();RC=rows;
- let o=d.id?rows.find(x=>x.id===d.id):null;
+ let o=d.id?rows.find(x=>x.id===d.id):null,nueva=false;
+ if(d.id&&!o)throw new Error('No encontré la orden '+d.id+' en la hoja. Regresa a la lista y vuelve a abrirla.');
  if(!o){const ns=rows.map(x=>+String(x.id).slice(4)).filter(n=>isFinite(n));const n=Math.max(0,...ns)+1;
-  o={id:'ORD-'+String(n).padStart(4,'0'),token:uuid(),fecha:ahora()};
+  o={id:'ORD-'+String(n).padStart(4,'0'),token:uuid(),fecha:ahora()};nueva=true;
   const root=await carpetaRaiz(rows);
-  const f=await g(DR+'?fields=id',post({name:o.id+' - '+String(d.cliente||''),mimeType:'application/vnd.google-apps.folder',parents:[root]}));
+  const f=await g(DR+'?fields=id',post({name:o.id+' - '+cl(d.cliente,100),mimeType:'application/vnd.google-apps.folder',parents:[root]}));
   o.folder=f.id}
  const keep=/Patr[oó]n:/.test(o.clave||'')?o.clave:null; // un patrón ya guardado no se puede cambiar
  Object.keys(LIM).forEach(k=>o[k]=cl(d[k],LIM[k]));
@@ -419,6 +485,7 @@ async function guardar(d){
  if(keep)o.clave=keep;
  if(o.estado==='Entregado'&&!o.fechaEntrega)o.fechaEntrega=ahora();
  await put(o);
+ if(nueva)await idUnico(o);
  return{id:o.id,folder:o.folder}}
 // Sube la foto ORIGINAL (sin recomprimir) + una miniatura ligera para el PDF.
 async function foto(folder,k,blob){
@@ -433,7 +500,7 @@ async function foto(folder,k,blob){
  if(mini)MINI[f.id]=mini;return f.id}
 async function pdf(id,add){
  const rows=await leerTodo();RC=rows;const o=rows.find(x=>x.id===id);if(!o)throw new Error('No encontré la orden '+id);
- if(add)[['in','fotosIn'],['out','fotosOut']].forEach(([k,key])=>{o[key]=JSON.stringify(js(o[key]).concat((add[k]||[]).filter(Boolean)).slice(0,10))});
+ if(add)[['in','fotosIn'],['out','fotosOut']].forEach(([k,key])=>{o[key]=JSON.stringify(jsRaw(o[key]).concat((add[k]||[]).filter(Boolean)).slice(0,10))});
  if(add&&add.pat&&!o.patron){o.patron=(await subirArchivo(add.pat,{name:'patron.png',mimeType:'image/png',parents:[o.folder]})).id}
  if(o.ticket){await papelera(o.ticket).catch(()=>{});o.ticket=''} // el ticket se regenera solo si hubo cambios
  const viejo=o.pdf;
@@ -444,17 +511,17 @@ async function pdf(id,add){
  return{id:o.id,pdf:f.webViewLink,pdfId:f.id,fecha:o.fecha,fotosIn:o.fotosIn,fotosOut:o.fotosOut,patron:o.patron}}
 async function ticket(id){
  const rows=await leerTodo();RC=rows;const o=rows.find(x=>x.id===id);if(!o)throw new Error('No encontré la orden '+id);
- if(o.ticket)return{id:o.ticket}; // ya existe: no se crea copia
+ if(okId(o.ticket))return{id:o.ticket}; // ya existe: no se crea copia
  const bytes=await pdfTicket(o);
  const f=await subirArchivo(new Blob([bytes],{type:'application/pdf'}),{name:'ticket_'+o.id+'_'+ahora('yyyyMMdd_HHmm')+'.pdf',mimeType:'application/pdf',parents:[o.folder]});
  o.ticket=f.id;await put(o);return{id:f.id}}
 // Título, parte en color y logo del taller: se guardan en la pestaña "Config" de tu hoja; el logo es logo.png en la carpeta Reparaciones.
 async function leerConfig(){let t='',lid='',hayLogo=false,a;
- if(CONFID!=null){const r=await g(SH+SS+'/values/'+qe(`'${PCONF}'!A1:B20`));(r.values||[]).forEach(([k,v])=>{if(k==='titulo')t=v||'';if(k==='logo'){lid=v||'';hayLogo=true}if(k==='acento')a=v||''})}
+ if(CONFID!=null){const r=await g(SH+SS+'/values/'+qe(`'${PCONF}'!A1:B20`));(r.values||[]).forEach(([k,v])=>{if(k==='titulo')t=v||'';if(k==='logo'){lid=okId(v)?v:'';hayLogo=true}if(k==='acento')a=v||''})}
  if(!hayLogo){try{const root=await carpetaRaiz(RC,true);if(root){const r=await g(DR+'?q='+qe(`name='logo.png' and '${root}' in parents and trashed=false`)+'&orderBy=modifiedTime desc&pageSize=1&fields=files(id)');if(r.files[0])lid=r.files[0].id}}catch(e){}}
  return{t,lid,a}}
 async function config(){if(!SS)await prepararHoja();const{t,lid,a}=await leerConfig();let logo='';
- if(lid){if(CFG.logoId===lid&&CFG.logo)logo=CFG.logo;else{try{logo=await aDataURL(await bajar(lid))}catch(e){}}}
+ if(lid){if(CFG.logoId===lid&&okImg(CFG.logo))logo=CFG.logo;else{try{const u=await aDataURL(await bajar(lid));if(okImg(u))logo=u}catch(e){}}}
  const c={titulo:t||TALLER,logo,logoId:lid};if(a!=null)c.acento=a;return c}
 async function guardarConfig(t,logoBlob,acento){
  if(!SS)await prepararHoja();
@@ -462,7 +529,7 @@ async function guardarConfig(t,logoBlob,acento){
  const cur0=await leerConfig();let lid=cur0.lid;
  if(logoBlob){if(lid)await papelera(lid).catch(()=>{});lid='';
   if(logoBlob!=='QUITAR'){const root=await carpetaRaiz(RC);lid=(await subirArchivo(logoBlob,{name:'logo.png',mimeType:'image/png',parents:[root]})).id}}
- const titulo=t&&t.trim()?t.trim():(cur0.t||TALLER),filas=[['titulo',titulo],['logo',lid]];
+ const titulo=t&&t.trim()?cl(t.trim(),120):(cur0.t||TALLER),filas=[['titulo',titulo],['logo',lid]];
  if(acento!=null)filas.push(['acento',cl(acento,60).trim()]);
  await g(SH+SS+'/values/'+qe(`'${PCONF}'!A1:B${filas.length}`)+'?valueInputOption=RAW',post({values:filas},'PUT'));
  return config()}
@@ -472,10 +539,16 @@ async function limpiar(rows){
  const fechas=rows.map(o=>pf(o.fecha)).filter(Boolean);
  // protección: si el reloj del celular estuviera mal, nunca se usa una fecha más de 2 días después de la orden más reciente
  const tope=fechas.length?Math.min(Date.now(),Math.max(...fechas)+2*864e5)-365*864e5:0;
- const viejos=rows.filter(o=>{const t=pf(o.fecha);return t&&t<tope});
- if(viejos.length){for(const o of viejos){if(o.folder)await papelera(o.folder).catch(()=>{})}
-  await g(SH+SS+':batchUpdate',post({requests:viejos.map(o=>o._row).sort((a,b)=>b-a).map(r=>({deleteDimension:{range:{sheetId:SHID,dimension:'ROWS',startIndex:r-1,endIndex:r}}}))}))}
- ls.set(K('limp'),hoy);return viejos.length>0}
+ const viejos=rows.filter(o=>{const t=pf(o.fecha);return o.id&&t&&t<tope});
+ let borradas=0;
+ if(viejos.length){for(const o of viejos){if(okId(o.folder))await papelera(o.folder).catch(()=>{})}
+  // Justo antes de borrar se vuelve a leer la hoja y se busca cada orden por número Y código interno:
+  // así nunca se borra una fila equivocada aunque otro celular haya cambiado la hoja.
+  const quitar=new Set(viejos.map(o=>o.id+'\u0001'+(o.token||''))),filas=[];
+  (await colA()).forEach(([id,tk],i)=>{if(i>0&&quitar.has(id+'\u0001'+tk))filas.push(i+1)});
+  if(filas.length)await g(SH+SS+':batchUpdate',post({requests:filas.sort((a,b)=>b-a).map(r=>({deleteDimension:{range:{sheetId:SHID,dimension:'ROWS',startIndex:r-1,endIndex:r}}}))}));
+  borradas=filas.length}
+ ls.set(K('limp'),hoy);return borradas>0}
 const LEC={lista,config},ESC={guardar,pdf,ticket,guardarConfig};
 
 // =====================================================================
@@ -536,7 +609,7 @@ const secPat=s=>((String(s||'').match(/Patr[oó]n:\s*([\d-]+)/)||[])[1]||'').spl
 async function pdfOrden(o){
  const PW=215.9,PH=279.4,M=10,W=PW-2*M,BOT=PH-M,LH=4.4,d=new PDFDoc(PW,PH);
  const fotos=await imgsPdf(o);
- const logo=CFG.logo?await aJpeg(CFG.logo,400).catch(()=>null):null;
+ const logo=logoOk()?await aJpeg(logoOk(),400).catch(()=>null):null;
  let y=M;
  // Encabezado
  let lx=M;if(logo){const lh=16,lw=Math.min(28,lh*logo.w/logo.h);d.image(logo,M,y,lw,lh);lx=M+lw+4}
@@ -545,7 +618,7 @@ async function pdfOrden(o){
  d.text(PW-M,y+4,'ORDEN DE SERVICIO',{size:8,align:'right'});d.text(PW-M,y+10.5,o.id,{f:'HB',size:15,align:'right'});d.text(PW-M,y+15,o.fecha,{size:8,align:'right'});
  y+=18.5;d.rect(M,y,W,0.8,{fill:'#000',stroke:false});y+=4.5;
  // Estado
- const ce=EC[o.estado]||'#000',et=String(o.estado||'').toUpperCase(),ew=anchoTxt(et,'HB',12)+6;
+ const ce=own(EC,o.estado)?EC[o.estado]:'#000',et=String(o.estado||'').toUpperCase(),ew=anchoTxt(et,'HB',12)+6;
  d.rect(M,y,ew,7.5,{stroke:ce,lw:0.6});d.text(M+3,y+5.3,et,{f:'HB',size:12,color:ce});y+=7.5+4;
  const caja=(x,yy,w,h,t)=>{d.rect(x,yy,w,h,{lw:0.3});d.line(x,yy+6.5,x+w,yy+6.5,0.3);d.text(x+2.5,yy+4.6,t,{f:'HB',size:8})};
  // Cliente / Equipo
@@ -556,8 +629,8 @@ async function pdfOrden(o){
  [[M,'CLIENTE',A],[M+cw+4,'EQUIPO',B]].forEach(([x,t,L])=>{caja(x,y,cw,bh,t);L.forEach(([s,f],i)=>d.text(x+2.5,y+6.5+3+3.3+i*LH,s,{f,size:10}))});
  y+=bh+4;
  // Cobro
- const rs=(+o.total||0)-(+o.anticipo||0),rc=rs>0?'#c00000':'#000',ch=6.5+15,c3=W/3;caja(M,y,W,ch,'COBRO');
- [['Total','$'+(o.total||0),'#000',13],['Anticipo','$'+(o.anticipo||0),'#000',13],['Adeudo','$'+rs,rc,14]].forEach(([a,b,c,s],i)=>{const cx=M+c3*i+c3/2;if(i)d.line(M+c3*i,y+8.5,M+c3*i,y+ch-2,0.3);d.text(cx,y+12,a,{size:9,align:'center',color:c});d.text(cx,y+18.6,b,{f:'HB',size:s,align:'center',color:c})});
+ const rs=deuda(o),rc=rs>0?'#c00000':'#000',ch=6.5+15,c3=W/3;caja(M,y,W,ch,'COBRO');
+ [['Total','$'+mx(o.total),'#000',13],['Anticipo','$'+mx(o.anticipo),'#000',13],['Adeudo','$'+mx(rs),rc,14]].forEach(([a,b,c,s],i)=>{const cx=M+c3*i+c3/2;if(i)d.line(M+c3*i,y+8.5,M+c3*i,y+ch-2,0.3);d.text(cx,y+12,a,{size:9,align:'center',color:c});d.text(cx,y+18.6,b,{f:'HB',size:s,align:'center',color:c})});
  y+=ch+4;
  // Acceso al equipo (uso interno)
  const sq=secPat(o.clave);
@@ -585,14 +658,14 @@ async function pdfOrden(o){
  if(entrega){y+=2;tit('Al entregar'+(o.fechaEntrega?' · '+o.fechaEntrega:'')+' ('+fo.length+')');notas.forEach(t=>lin(t));rejilla(fo)}
  cerrar();
  return d.out('Orden '+o.id)}
-// ----- Ticket de compra (80 mm de ancho) -----
+// ----- Ticket de compra (58 u 80 mm de ancho) -----
 async function pdfTicket(o){
- const W=papel(),M=W===80?4:3,iw=W-2*M,S=9,LH=3.9,rs=(+o.total||0)-(+o.anticipo||0);
- const logo=CFG.logo?await aJpeg(CFG.logo,300).catch(()=>null):null;
+ const W=papel(),M=W===80?4:3,iw=W-2*M,S=9,LH=3.9,rs=deuda(o);
+ const logo=logoOk()?await aJpeg(logoOk(),300).catch(()=>null):null;
  const it=[];const cen=(t,b,s)=>partir(t,b?'CB':'C',s||S,iw).forEach(x=>it.push(['c',x,b,s||S]));const izq=(t,b)=>partir(t,b?'CB':'C',S,iw).forEach(x=>it.push(['l',x,b,S]));const hr=()=>it.push(['hr']);
  cen(CFG.titulo||TALLER,true,11);cen('TICKET DE COMPRA');cen('Orden '+o.id);cen(o.fecha);hr();
  izq('Cliente: '+o.cliente);izq('Tel: '+o.ref1);izq('Equipo: '+o.equipo);izq('Servicio: '+o.falla);izq('Dejó: '+o.accesorios);hr();
- izq('Total: $'+(o.total||0));izq('Anticipo: $'+(o.anticipo||0));izq('Resta: $'+rs,true);hr();
+ izq('Total: $'+mx(o.total));izq('Anticipo: $'+mx(o.anticipo));izq('Resta: $'+mx(rs),true);hr();
  cen('Estado: '+o.estado);cen('¡Gracias por su preferencia!');
  const lh=e=>e[0]==='hr'?3:e[3]>S?5:LH;
  const lgH=logo?14:0,alto=M+(logo?lgH+3:0)+it.reduce((a,e)=>a+lh(e),0)+M;
@@ -604,20 +677,42 @@ async function pdfTicket(o){
 // =====================================================================
 //  PANTALLAS
 // =====================================================================
-const v=h=>{$('#app').innerHTML=h;$('#nav').style.display='none';VIEW=0;window.scrollTo(0,0);ajustaMarca()};
+// v(html,{hdr:encabezado, fab:botón Nueva orden, blanco:fondo blanco})
+const v=(h,o)=>{o=o||{};$('#app').innerHTML=h;$('#hdr').classList.toggle('on',!!o.hdr);$('#fab').classList.toggle('on',!!o.fab);
+ document.documentElement.classList.toggle('gris',!o.blanco);VBAR=o.blanco?'#ffffff':'#f7f8fa';barra(VBAR);VIEW=0;EDIT=false;window.scrollTo(0,0);ajustaMarca()};
 addEventListener('resize',ajustaMarca);
 document.addEventListener('gesturestart',e=>e.preventDefault());
-onpopstate=()=>{if($('#opc')){$('#opc').remove();return}if($('#vw')){$('#vw').remove();return}if($('#cam')){camOff();history.pushState({},'');return}if($('#pat')){cerrarPat();history.pushState({},'');return}if(!EMAIL){login();return}go()};
-function touch(){if(O.id&&$('#sv')&&!dirty){dirty=true;$('#sv').innerHTML=ic('save')+'<span>Guardar cambios y actualizar PDF</span>'}}
+onpopstate=()=>{
+ if($('#opc')){$('#opc').remove();return}
+ if($('#vw')){cerrarVisor();return}
+ if($('#prv')){cerrarPrv();return}
+ if($('#cam')){camOff();history.pushState({},'');return}
+ if($('#pat')){cerrarPat();history.pushState({},'');return}
+ const sv=$('#sv');
+ if(sv&&sv.disabled){history.pushState({},'');aviso('Espera a que termine de guardar…');return} // salir a medio guardado dejaba la pantalla en un estado raro
+ if(sv&&EDIT&&!confirm('Tienes cambios sin guardar. ¿Salir de todos modos?')){history.pushState({},'');return}
+ if(!EMAIL){login();return}
+ go()};
+function touch(){if(!$('#sv'))return;EDIT=true;if(O.id&&!dirty){dirty=true;$('#sv').innerHTML=ic('save')+'<span>Guardar cambios y actualizar PDF</span>'}}
 $('#app').addEventListener('input',touch);$('#app').addEventListener('change',touch);
-function setCfg(c){CFG=c;ls.set(K('cfg'),c);hdr()}
-function hdr(){const l=$('#hl');$('#ht').innerHTML=marca(taller());
- if(l.getAttribute('src')!==(CFG.logo||LOGO_APP))l.src=CFG.logo||LOGO_APP;$('#hb').style.display=EMAIL?'':'none';ajustaMarca()}
+// Un solo manejador para tocar órdenes, fotos, links y filtros. Los datos van en atributos data-*,
+// nunca dentro de código onclick: así un texto raro en la hoja no puede ejecutar nada.
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-url],[data-ver],[data-id],[data-fil]');if(!t)return;
+ if(t.dataset.url!=null){e.preventDefault();abrirUrl(t.dataset.url)}
+ else if(t.dataset.ver!=null)ver(t.dataset.f);
+ else if(t.dataset.fil!=null)fil(t.dataset.fil);
+ else if(t.dataset.id!=null)abrir(t.dataset.id)});
+function setCfg(c){CFG=c||{};ls.set(K('cfg'),CFG);hdr()}
+// El cuadro del logo toma el color de la esquina de la imagen (si es transparente, negro)
+function fondoLogo(im){const w=im.parentNode;if(!w)return;const f=()=>{let c='#000';try{const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(im,0,0,1,1,0,0,1,1);const p=x.getImageData(0,0,1,1).data;if(p[3]>200)c='rgb('+p[0]+','+p[1]+','+p[2]+')'}catch(e){}w.style.background=c};if(im.complete&&im.naturalWidth)f();else im.addEventListener('load',f,{once:true})}
+function ponLogo(im,src){if(!im)return;im.src=src;fondoLogo(im)}
+function hdr(){const l=$('#hl'),src=logoOk()||LOGO_APP;$('#ht').innerHTML=marca(taller());
+ if(l.getAttribute('src')!==src)ponLogo(l,src);$('#hb').style.display=EMAIL?'':'none';ajustaMarca()}
 
 // ----- Inicio de sesión -----
-function login(m){v(`<div class="card login"><div class=ico>${ic('shield')}</div><h2>Inicia sesión</h2><p class=sub>Entra con tu cuenta de Google para ver y registrar tus órdenes de reparación.</p>
+function login(m){v(`<div class=login><h1>Inicia sesión</h1><p class=sub>Entra con tu cuenta de Google para ver y registrar tus órdenes de reparación.</p>
  <button class=gbtn onclick="entrar(true)">${GSVG}<span>Iniciar sesión con Google</span></button><div id=msg class=err>${E(m||'')}</div>
- <p class=peq style="margin-top:18px">Tus órdenes y fotos se guardan en tu propio Google Drive.<br><a href="privacidad.html">Aviso de privacidad</a></p></div>`);$('#hb').style.display='none'}
+ <p class=hint style="margin-top:26px">Tus órdenes y fotos se guardan en tu propio Google Drive. <a href="privacidad.html">Aviso de privacidad</a></p></div>`,{hdr:1,blanco:1});$('#hb').style.display='none'}
 async function entrar(inter){INTER=!!inter;const m=t=>{const e=$('#msg');if(e){e.classList.remove('err');e.textContent=t}};m('Conectando con Google…');
  try{await getToken();
   const u=await g(GA+'oauth2/v3/userinfo');const em=String(u.email||'').toLowerCase();if(!em)throw new Error('No se pudo leer el correo de la cuenta.');
@@ -627,7 +722,7 @@ async function salir(){if(!confirm('¿Cerrar sesión? Tus datos siguen guardados
  const t=TOK.t,em=EMAIL;
  try{if(AND)AND.cerrarSesion(em,t);else if(window.google&&google.accounts&&google.accounts.oauth2&&t)google.accounts.oauth2.revoke(t,()=>{})}catch(e){}
  try{Object.keys(localStorage).filter(k=>k!=='ver'&&k!=='papel'&&k!=='opc').forEach(k=>localStorage.removeItem(k))}catch(e){}
- EMAIL='';TOK={t:'',exp:0};R=[];CFG={};SS='';ROOT='';hdr();login('Sesión cerrada. Puedes entrar con la misma u otra cuenta.')}
+ EMAIL='';TOK={t:'',exp:0};R=[];RC=[];CFG={};SS='';ROOT='';QV='';FIL='';limpiarMemoria();hdr();login('Sesión cerrada. Puedes entrar con la misma u otra cuenta.')}
 
 // ----- Lista de órdenes -----
 let CARGANDO=false;
@@ -637,147 +732,173 @@ async function go(){if(CARGANDO){home();return}CARGANDO=true;home();
   if(await gxPost(()=>limpiar(rows))){rows=await leerTodo();RC=rows}
   R=vista(rows);cache();CARGANDO=false;if(VIEW===1)filt();
   if(!YA_CONF){YA_CONF=true;config().then(setCfg).catch(()=>{YA_CONF=false})}}
- catch(e){if(e.message==='SESION'){login('Tu sesión venció. Vuelve a entrar.');return}if(VIEW===1&&!R.length)$('#l').innerHTML=`<div class="card vacio">${ic('alert')}<b>No se pudieron cargar las órdenes</b>${E(e.message)}<button class="btn s" onclick="go()">${ic('refresh')}<span>Reintentar</span></button></div>`;else aviso(e.message)}
+ catch(e){if(e.message==='SESION'){login('Tu sesión venció. Vuelve a entrar.');return}if(VIEW===1&&!R.length)$('#l').innerHTML=`<div class=vacio>${ic('alert')}<b>No se pudieron cargar las órdenes</b>${E(e.message)}<button class="btn s" onclick="go()">${ic('refresh')}<span>Reintentar</span></button></div>`;else aviso(e.message)}
  finally{if(CARGANDO){CARGANDO=false;if(VIEW===1&&!R.length&&!$('#l').textContent.includes('Reintentar'))filt()}}}
-function home(){v(`<button class=nueva onclick="abrir()">${ic('plus')}<span>Nueva orden</span></button><div class=bus><div class=buscar>${ic('search')}<input id=q type=search enterkeyhint=search autocomplete=off placeholder="Buscar cliente, equipo u orden" oninput="filt()"></div><button class=fbtn id=fb onclick="opciones()" aria-label="Ordenar y filtrar">${ic('fil')}</button></div><div id=l></div>`);VIEW=1;filt()}
+function home(){v(`<h1>Órdenes</h1><p class=sub id=tot></p>
+ <div class=bus><label class=buscar>${ic('search')}<input id=q type=search enterkeyhint=search autocomplete=off placeholder="Buscar cliente, equipo u orden" aria-label="Buscar" oninput="filt()" value="${E(QV)}"></label><button class="fbtn" id=fb onclick="opciones()" aria-label="Ordenar y filtrar">${ic('fil')}</button></div>
+ <div class=chips id=chips></div><div class=tags id=tags></div><div class=lst id=l></div>`,{hdr:1,fab:1,blanco:1});VIEW=1;filt();if(HY){window.scrollTo(0,HY);HY=0}}
 const deuda=o=>Math.round(((+o.total||0)-(+o.anticipo||0))*100)/100;
 // Ordenar y filtrar (se recuerda en este celular)
 let OPC=Object.assign({orden:'nuevas',adeudo:false},ls.get('opc',{}));
 function opc(k,x){OPC[k]=x;ls.set('opc',OPC);filt()}
 function opciones(){if($('#opc'))return;history.pushState({},'');const d=document.createElement('div');d.id='opc';d.className='sheet';
- const r=()=>{d.innerHTML=`<div class=sh><div class=sh-bar></div><div class=sec>${ic('fil')}Ordenar y filtrar</div>
-  <label>Ordenar</label><button class="op${OPC.orden!=='viejas'?' on':''}" data-o=nuevas>Más recientes primero</button><button class="op${OPC.orden==='viejas'?' on':''}" data-o=viejas>Más antiguas primero</button>
-  <label>Mostrar</label><button class="op${OPC.adeudo?'':' on'}" data-a=0>Todas las órdenes</button><button class="op${OPC.adeudo?' on':''}" data-a=1>Solo las que deben dinero</button>
+ const r=()=>{d.innerHTML=`<div class=sh role=dialog aria-label="Ordenar y filtrar"><div class=sh-bar></div><h3>Ordenar y filtrar</h3>
+  <label class=f>Ordenar</label><button class="op${OPC.orden!=='viejas'?' on':''}" data-o=nuevas>Más recientes primero</button><button class="op${OPC.orden==='viejas'?' on':''}" data-o=viejas>Más antiguas primero</button>
+  <label class=f>Mostrar</label><button class="op${OPC.adeudo?'':' on'}" data-a=0>Todas las órdenes</button><button class="op${OPC.adeudo?' on':''}" data-a=1>Solo las que deben dinero</button>
   <button class=btn data-x>Listo</button></div>`};
  r();d.addEventListener('click',e=>{if(e.target===d){history.back();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.o)OPC.orden=b.dataset.o;else if(b.dataset.a)OPC.adeudo=b.dataset.a==='1';else if(b.hasAttribute('data-x')){history.back();return}
   ls.set('opc',OPC);r();filt()});
  document.body.appendChild(d)}
-function filt(){const q0=($('#q').value||'').trim(),qq=q0.toLowerCase(),qd=/^[\d\s()+-]{3,}$/.test(q0)?q0.replace(/\D/g,''):'';nav();
- let L=R.filter(o=>(!FIL||o.estado==FIL)&&(!OPC.adeudo||deuda(o)>0)&&((o.id+' '+o.cliente+' '+o.equipo).toLowerCase().includes(qq)||(qd.length>=3&&[o.ref1,o.ref2].some(t=>String(t||'').replace(/\D/g,'').includes(qd)))));
+// Renglón de la lista: modelo del equipo, cliente · número de orden, estado y adeudo
+const fila=o=>{const rs=deuda(o),t=o.equipo||o.cliente||o.id,s=(o.equipo&&o.cliente?o.cliente+' · ':'')+(t!==o.id?o.id:'');
+ return `<div class=it data-id="${E(o.id)}" role=button tabindex=0><div class=it-i>${ic('cel')}</div><div class=it-c><div class=it-t>${E(t)}</div>${s?`<div class=it-s>${E(s)}</div>`:''}</div><div class=it-d>${pill(o.estado)}<span class="adeudo${rs>0?' debe':''}">${rs>0?'Debe $'+mx(rs):'Sin adeudo'}</span></div></div>`};
+function filt(){const qi=$('#q');if(!qi)return;QV=qi.value;const q0=QV.trim(),qq=q0.toLowerCase(),qd=/^[\d\s()+-]{3,}$/.test(q0)?q0.replace(/\D/g,''):'';
+ const n9=c=>c>999?'999+':c;
+ $('#tot').textContent=CARGANDO&&!R.length?'Cargando…':R.length===1?'1 en total':mx(R.length)+' en total';
+ $('#chips').innerHTML=[['','Todas',R.length]].concat(ST.map(s=>[s,SI[s][2],R.filter(o=>o.estado===s).length])).map(([s,nm,c])=>`<button class="chip${FIL===s?' on':''}" data-fil="${E(s)}">${E(nm)} <b>${n9(c)}</b></button>`).join('');
+ let L=R.filter(o=>(!FIL||o.estado===FIL)&&(!OPC.adeudo||deuda(o)>0)&&((o.id+' '+o.cliente+' '+o.equipo).toLowerCase().includes(qq)||(qd.length>=3&&[o.ref1,o.ref2].some(t=>String(t||'').replace(/\D/g,'').includes(qd)))));
  if(OPC.orden==='viejas')L=L.slice().reverse();
  const fb=$('#fb');if(fb)fb.classList.toggle('act',OPC.adeudo||OPC.orden==='viejas');
- const ch=[];
- if(FIL)ch.push(`<button class=filtro onclick="fil('')">${ic(SI[FIL][1])}<span>${E(SI[FIL][2])} · ${L.length}</span>${ic('x')}</button>`);
- if(OPC.adeudo)ch.push(`<button class=filtro onclick="opc('adeudo',false)">${ic('money')}<span>Deben $${mx(L.reduce((s,o)=>s+deuda(o),0))}</span>${ic('x')}</button>`);
- if(OPC.orden==='viejas')ch.push(`<button class=filtro onclick="opc('orden','nuevas')">${ic('fil')}<span>Más antiguas primero</span>${ic('x')}</button>`);
- $('#l').innerHTML=(ch.length?`<div class=filtros>${ch.join('')}</div>`:'')+(L.map(o=>{const rs=deuda(o);return `<div class=it onclick="abrir('${E(o.id)}')"><div class=it-i>${ic('cel')}</div><div class=it-c><div class=it-t>${E(o.id)} · ${E(o.cliente)}</div>${o.equipo?`<div class=it-s>${E(o.equipo)}</div>`:''}<div class=it-m>${pill(o.estado)}<span class=adeudo>Adeudo: <b${rs>0?' class=rojo':''}>$${mx(rs)}</b></span></div></div><div class=it-g>${ic('chev')}</div></div>`}).join('')
+ const tg=[];
+ if(OPC.adeudo)tg.push(`<button class=tag onclick="opc('adeudo',false)">${ic('money')}<span>Deben $${mx(L.reduce((s,o)=>s+deuda(o),0))}</span>${ic('x')}</button>`);
+ if(OPC.orden==='viejas')tg.push(`<button class=tag onclick="opc('orden','nuevas')">${ic('fil')}<span>Más antiguas primero</span>${ic('x')}</button>`);
+ $('#tags').innerHTML=tg.join('');
+ $('#l').innerHTML=L.map(fila).join('')
   ||(CARGANDO?`<div class=vacio>${ic('refresh','gira')}<b>Cargando órdenes…</b></div>`
   :R.length?`<div class=vacio>${ic('search')}<b>Sin resultados</b>${qq?'Prueba con otro nombre, equipo, número de orden o teléfono.':'No hay órdenes con estos filtros.'}</div>`
-  :`<div class=vacio>${ic('inbox')}<b>Sin órdenes</b>Toca “Nueva orden” para registrar la primera.</div>`))}
-function nav(){const n=$('#nav');n.style.display='flex';n.innerHTML=ST.map(s=>{const c=R.filter(o=>o.estado==s).length;return `<button class="${FIL==s?'on':''}${s=='Cancelado'?' cn':''}" onclick="fil('${s}')">${ic(SI[s][1])}<span>${SI[s][2]}</span><i class=ul></i><b class=n>${c>999?'999+':c}</b></button>`}).join('')}
-const fil=s=>{FIL=FIL==s?'':s;filt()};
+  :`<div class=vacio>${ic('inbox')}<b>Sin órdenes</b>Toca “Nueva orden” para registrar la primera.</div>`)}
+const fil=s=>{FIL=FIL===s?'':s;filt()};
 
 // ----- Ajustes -----
-function ajustes(){history.pushState({},'');LG='';const t=taller(),hoja=SS?'https://docs.google.com/spreadsheets/d/'+SS+'/edit':'',carp=ROOT?'https://drive.google.com/drive/folders/'+ROOT:'';
- v(`<div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button><div class=top-t><b>Ajustes</b></div></div>
- <div class="card aj"><div class=sec>${ic('user')}Cuenta</div><p>${E(EMAIL)}</p><button class="btn s" onclick="salir()">${ic('out')}<span>Cerrar sesión o cambiar de cuenta</span></button></div>
- <div class="card aj"><div class=sec>${ic('store')}Datos del taller</div>
- <label>Nombre o título del taller (sale en la app, el PDF, el ticket y los mensajes)</label><input id=tt value="${E(t.n)}" oninput="prevCfg()">
- <label>Parte del título en color (opcional)</label><input id=ta value="${E(t.a)}" placeholder="ej. 15 días" oninput="prevCfg()">
- <label>Así se verá</label><div class=prev><div class=lgw id=lp><img src="${CFG.logo||LOGO_APP}" alt=""></div><div class=vsep></div><div class=tit><div class=marca id=pvm></div></div></div>
- <p class=nota id=lpm>${CFG.logo?'Tu logo sale en la app, el PDF y el ticket.':'Sin logo propio: la app muestra el de Forever Cell y el PDF y el ticket salen sin logo.'}</p>
- <div class=fotos><label class="btn s">${ic('img')}<span>Cambiar logo</span><input type=file accept="image/*" class=oculto onchange="pickLogo(this)"></label><button class="btn s" onclick="quitaLogo()">${ic('x')}<span>Quitar logo</span></button></div>
- <button class=btn id=guardarCfg onclick="saveCfg()">${ic('save')}<span>Guardar</span></button><div id=msg></div></div>
- <div class="card aj"><div class=sec>${ic('sheet')}Hoja de Google</div>${hoja?`<p><a href="#" onclick="abrirUrl('${hoja}');return false">Abrir “${E(HOJA)}”</a></p>`:'<p>Cargando…</p>'}${INFO.hojas>1?`<p class=peq>Encontré ${INFO.hojas} hojas con ese nombre; uso la que se modificó más recientemente.</p>`:''}
- ${carp?`<p><a href="#" onclick="abrirUrl('${carp}');return false">Abrir carpeta de fotos y PDF</a></p>`:''}
- <label>¿Usar otra hoja? Pega aquí su link</label><input id=otra placeholder="https://docs.google.com/spreadsheets/d/..."><button class="btn s" onclick="usarOtra()">${ic('link')}<span>Usar esta hoja</span></button></div>
- <div class="card aj"><div class=sec>${ic('prn')}Impresora de tickets</div><label>Ancho del papel de tu impresora</label><select id=papel onchange="ls.set('papel',this.value);aviso('Ticket de '+this.value+' mm')"><option value="58" ${papel()===58?'selected':''}>58 mm (la más común en Bluetooth)</option><option value="80" ${papel()===80?'selected':''}>80 mm</option></select><p class=peq>Impresora Bluetooth: instala la app gratuita RawBT, elige ahí tu impresora y luego, al imprimir el ticket, escoge RawBT en la ventana de impresión.</p></div>
- <div class="card aj peq"><div class=sec>${ic('info')}Acerca de</div><p>Versión ${VER} (${ORIGEN})</p><p><a href="privacidad.html">Aviso de privacidad</a></p></div>
- <button class="btn s" onclick="history.back()">Volver</button>`);prevCfg()}
+function ajustes(){if(VIEW===1)HY=window.scrollY;history.pushState({},'');LG='';const t=taller(),hoja=okId(SS)?'https://docs.google.com/spreadsheets/d/'+SS+'/edit':'',carp=okId(ROOT)?'https://drive.google.com/drive/folders/'+ROOT:'',lg=logoOk();
+ v(`<div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button></div><h1>Ajustes</h1>
+ <div class=lbl>Cuenta</div>
+ <div class=card><div class=u><div class=av>${E((EMAIL[0]||'?').toUpperCase())}</div><div class=u-c><b class=n>${E(EMAIL)}</b><span>Sesión iniciada</span></div></div><div class=sep></div>
+ <button class=lnk onclick="salir()">${ic('out')}<span>Cerrar sesión o cambiar de cuenta</span>${ic('chev','chv')}</button></div>
+ <div class=lbl>Datos del taller</div>
+ <div class=card><div class=lg-row><div class="logo xl"><img id=lpi alt="Logo"></div><div><b>Logo</b><p id=lpm>${lg?'Sale en la app, el PDF y el ticket.':'Sin logo propio: la app muestra el de Forever Cell; el PDF y el ticket salen sin logo.'}</p>
+  <div class=bt><label class=mini>Cambiar<input type=file accept="image/*" class=oculto onchange="pickLogo(this)"></label><button class="mini r" onclick="quitaLogo()">Quitar</button></div></div></div>
+ <label class=f for=tt>Nombre del taller</label><input id=tt value="${E(t.n)}" maxlength=120 autocomplete=off oninput="prevCfg()"><p class=hint>Sale en la app, el PDF, el ticket y los mensajes.</p>
+ <label class=f for=ta>Parte del título en color <span class=tenue>(opcional)</span></label><input id=ta value="${E(t.a)}" maxlength=60 autocomplete=off placeholder="ej. 15 días" oninput="prevCfg()">
+ <label class=f>Vista previa</label><div class=prev><div class=logo><img id=pvl alt=""></div><div class=marca id=pvm></div></div>
+ <button class=btn id=guardarCfg onclick="saveCfg()">Guardar cambios</button><div id=msg></div></div>
+ <div class=lbl>Hoja de Google</div>
+ <div class=card><div class=u><div class=ico-v>${ic('sheet')}</div><div class=u-c><b>${E(HOJA)}</b><span>${hoja?'Hoja conectada':'Cargando…'}</span></div>${hoja?`<button class=mini data-url="${E(hoja)}">Abrir ${ic('ext')}</button>`:''}</div>
+ ${INFO.hojas>1?`<p class=hint>Encontré ${INFO.hojas} hojas con ese nombre; uso la que se modificó más recientemente.</p>`:''}
+ ${carp?`<div class=sep></div><div class=u><div class=ico-g>${ic('folder')}</div><div class=u-c><b>Carpeta “${E(CARPETA)}”</b><span>Fotos y PDF de las órdenes</span></div><button class=mini data-url="${E(carp)}">Abrir ${ic('ext')}</button></div>`:''}
+ <div class=sep></div>
+ <label class=f for=otra>¿Usar otra hoja?</label><input id=otra placeholder="Pega aquí el link de la hoja" autocomplete=off><button class="btn s" onclick="usarOtra()">${ic('link')}<span>Usar esta hoja</span></button></div>
+ <div class=lbl>Impresora de tickets</div>
+ <div class=card><label class=f for=papel>Ancho del papel</label><select id=papel onchange="ls.set('papel',this.value);aviso('Ticket de '+this.value+' mm')"><option value="58" ${papel()===58?'selected':''}>58 mm (la más común)</option><option value="80" ${papel()===80?'selected':''}>80 mm</option></select>
+ <p class=hint>Impresora Bluetooth: instala la app gratuita RawBT y elígela al imprimir.</p></div>
+ <p class=ver>Versión ${VER} (${ORIGEN}) · <a href="privacidad.html">Aviso de privacidad</a></p>`);
+ ponLogo($('#lpi'),lg||LOGO_APP);ponLogo($('#pvl'),lg||LOGO_APP);prevCfg()}
 function prevCfg(){$('#pvm').innerHTML=marca(taller({titulo:$('#tt').value,acento:$('#ta').value}));ajustaMarca()}
-function quitaLogo(){LG='QUITAR';$('#lp img').src=LOGO_APP;$('#lpm').textContent='Se quitará tu logo al tocar “Guardar”.'}
+function quitaLogo(){LG='QUITAR';ponLogo($('#lpi'),LOGO_APP);ponLogo($('#pvl'),LOGO_APP);$('#lpm').textContent='Se quitará tu logo al tocar “Guardar cambios”.'}
 async function usarOtra(){const t=$('#otra').value.trim(),m=(t.match(/\/d\/([\w-]{20,})/)||t.match(/^([\w-]{30,})$/)||[])[1];if(!m)return alert('Ese link no parece de una hoja de Google.');
  try{await hojaMeta(m)}catch(e){return alert(e.message)}ls.set(K('ss'),m);SS='';ROOT='';ls.del(K('root'));ls.del(K('limp'));R=[];cache();YA_CONF=false;aviso('Hoja cambiada');history.back()}
 function shrink(f,max,q,nulo){return new Promise(ok=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*s));c.height=Math.max(1,Math.round(i.height*s));c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b||(nulo?null:f)),'image/jpeg',q)};i.onerror=()=>{URL.revokeObjectURL(u);ok(nulo?null:f)};i.src=u})}
-function comp(f,max){return new Promise(ok=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(ok,'image/png')};i.src=u})}
-async function pickLogo(i){const f=i.files[0];if(!f)return;LG=await comp(f,300);$('#lp img').src=URL.createObjectURL(LG);$('#lpm').textContent='Logo nuevo: se guarda al tocar “Guardar”.'}
+function comp(f,max){return new Promise(ok=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*s));c.height=Math.max(1,Math.round(i.height*s));c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok(b||null),'image/png')};i.onerror=()=>{URL.revokeObjectURL(u);ok(null)};i.src=u})}
+async function pickLogo(i){const f=i.files[0];i.value='';if(!f)return;const b=await comp(f,300);if(!b)return alert('No se pudo leer esa imagen. Prueba con otra (PNG o JPG).');
+ LG=b;const u=URL.createObjectURL(b);ponLogo($('#lpi'),u);ponLogo($('#pvl'),u);$('#lpm').textContent='Logo nuevo: se guarda al tocar “Guardar cambios”.'}
 async function saveCfg(){const b=$('#guardarCfg');b.disabled=true;$('#msg').classList.remove('err');$('#msg').textContent='Guardando…';try{setCfg(await run('guardarConfig',$('#tt').value,LG||null,$('#ta').value));aviso('Datos del taller guardados');history.back()}catch(e){b.disabled=false;$('#msg').classList.add('err');$('#msg').textContent='Error: '+(e.message||e)}}
 
 // ----- Orden -----
-function abrir(id){NEW={in:[],out:[]};dirty=false;history.pushState({},'');
- O=id?Object.assign({},R.find(o=>o.id===id)):{estado:'Recibido',total:0,anticipo:0,fotosIn:'[]',fotosOut:'[]'};
+function abrir(id){
+ const x=id?R.find(o=>o.id===id):null;if(id&&!x){aviso('No encontré esa orden. Actualizando la lista…');go();return}
+ if(VIEW===1)HY=window.scrollY;
+ NEW={in:[],out:[]};dirty=false;history.pushState({},'');
+ O=x?Object.assign({},x):{estado:'Recibido',total:0,anticipo:0,fotosIn:'[]',fotosOut:'[]'};
  const nIn=js(O.fotosIn),nOut=js(O.fotosOut);
  const fecha=id?O.fecha:new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const LK=id&&/Patr[oó]n:/.test(O.clave||'');
- const fb=k=>`<div class=ph id=n${k}></div><div class=fotos><label class="btn s m">${ic('img')}<span>Galería</span><input type=file accept="image/*" multiple class=oculto onchange="add(this,'${k}')"></label><button class="btn s m" onclick="serie('${k}')">${ic('cam')}<span>Cámara en serie</span></button></div>`;
- const guardadas=a=>`<div class=ph>${a.map(i=>img(i,`onclick="ver('${E(i)}')"`)).join('')}</div>`;
- v(`<div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button><div class=top-t><b>${E(O.id||'Nueva orden')}</b><div class=fecha>${ic('cal')}<span>Recibido: ${E(fecha)}</span></div></div>${id?pill(O.estado):''}</div>
- <div class=card><div class=sec>${ic('user')}Cliente y equipo</div>
- <label>Nombre del cliente</label><input id=cliente value="${E(O.cliente)}">
- <div class=row><div><label>Referencia 1 (celular)</label><input id=ref1 type=tel value="${E(O.ref1)}"></div><div><label>Referencia 2</label><input id=ref2 type=tel value="${E(O.ref2)}"></div></div>
- <label>Equipo (marca / modelo)</label><input id=equipo value="${E(O.equipo)}">
- <label>¿Por qué viene a reparación?</label><textarea id=falla>${E(O.falla)}</textarea>
- <label>Lo que dejó el cliente (SIM, SD, cargador, funda…)</label><textarea id=accesorios>${E(O.accesorios)}</textarea></div>
- <div class=card><div class=sec>${ic('lock')}Acceso al equipo</div>
- <label>PIN, contraseña o patrón del teléfono</label><input id=clave value="${E(O.clave)}" ${LK?'readonly':''}><button class="btn s" onclick="pat()">${ic(LK?'eye':'grid')}<span>${LK?'Ver patrón (bloqueado)':'Dibujar / ver patrón'}</span></button></div>
- <div class=card><div class=sec>${ic('money')}Cobro</div>
- <div class=row><div><label>Total a cobrar</label><input id=total type=number inputmode=decimal value="${E(O.total)}" oninput="calc()"></div><div><label>Anticipo</label><input id=anticipo type=number inputmode=decimal value="${E(O.anticipo)}" oninput="calc()"></div></div>
+ const fb=k=>`<div class=ph id=n${k}></div><div class=fotos><label class="btn g">${ic('img')}<span>Galería</span><input type=file accept="image/*" multiple class=oculto onchange="add(this,'${k}')"></label><button class="btn g" onclick="serie('${k}')">${ic('cam')}<span>Cámara en serie</span></button></div>`;
+ const guardadas=a=>`<div class=ph>${a.map(i=>img(i,'data-ver')).join('')}</div>`;
+ v(`<div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button></div>
+ <div class=tt><div><h1>${E(O.id||'Nueva orden')}</h1><p class=sub>${ic('cal')}<span>Recibido: ${E(fecha)}</span></p></div>${id?`<span id=pl>${pill(O.estado)}</span>`:''}</div>
+ <div class=lbl>Cliente y equipo</div>
+ <div class=card><label class=f for=cliente>Nombre del cliente</label><input id=cliente value="${E(O.cliente)}" maxlength=100 autocomplete=off>
+ <div class=row><div><label class=f for=ref1>Referencia 1 (celular)</label><input id=ref1 type=tel value="${E(O.ref1)}" maxlength=30 autocomplete=off></div><div><label class=f for=ref2>Referencia 2</label><input id=ref2 type=tel value="${E(O.ref2)}" maxlength=30 autocomplete=off></div></div>
+ <label class=f for=equipo>Equipo (marca / modelo)</label><input id=equipo value="${E(O.equipo)}" maxlength=100 autocomplete=off>
+ <label class=f for=falla>¿Por qué viene a reparación?</label><textarea id=falla maxlength=600>${E(O.falla)}</textarea>
+ <label class=f for=accesorios>Lo que dejó el cliente <span class=tenue>(SIM, SD, cargador, funda…)</span></label><textarea id=accesorios maxlength=400>${E(O.accesorios)}</textarea></div>
+ <div class=lbl>Acceso al equipo</div>
+ <div class=card><label class=f for=clave>PIN, contraseña o patrón del teléfono</label><input id=clave value="${E(O.clave)}" maxlength=60 autocomplete=off ${LK?'readonly':''}><button class="btn s" onclick="pat()">${ic(LK?'eye':'grid')}<span>${LK?'Ver patrón (bloqueado)':'Dibujar / ver patrón'}</span></button></div>
+ <div class=lbl>Cobro</div>
+ <div class=card><div class=row><div><label class=f for=total>Total a cobrar</label><input id=total type=number inputmode=decimal min=0 step=any value="${E(O.total)}" oninput="calc()"></div><div><label class=f for=anticipo>Anticipo</label><input id=anticipo type=number inputmode=decimal min=0 step=any value="${E(O.anticipo)}" oninput="calc()"></div></div>
  <div class=rest id=rest></div></div>
- <div class=card><div class=sec>${ic('cam')}Fotos de cómo llegó<span class=cnt id=cin></span></div>${guardadas(nIn)}${fb('in')}
- <p class=nota>Las fotos nuevas puedes quitarlas con la ✕ antes de guardar. Las ya guardadas no se pueden borrar (son evidencia).</p></div>
- ${id?`<div class=card><div class=sec>${ic('cubo')}Entrega</div><label>Estado</label><select id=estado onchange="const p=$('.top .pill');if(p)p.outerHTML=pill(this.value)">${ST.map(s=>`<option ${s==O.estado?'selected':''}>${s}</option>`).join('')}</select>
- <label>Notas de entrega (trabajo realizado)</label><textarea id=notasEntrega>${E(O.notasEntrega)}</textarea>
- <div class=sec style="margin-top:20px">${ic('cam')}Fotos de entrega<span class=cnt id=cout></span></div>${guardadas(nOut)}${fb('out')}
+ <div class=lbl>Fotos de cómo llegó<span class=cnt id=cin></span></div>
+ <div class=card>${guardadas(nIn)}${fb('in')}<p class=hint>Las fotos nuevas puedes quitarlas con la ✕ antes de guardar. Las ya guardadas no se pueden borrar (son evidencia).</p></div>
+ ${id?`<div class=lbl>Entrega</div>
+ <div class=card><label class=f for=estado>Estado</label><select id=estado onchange="$('#pl').innerHTML=pill(this.value)">${ST.map(s=>`<option ${s===O.estado?'selected':''}>${s}</option>`).join('')}</select>
+ <label class=f for=notasEntrega>Notas de entrega (trabajo realizado)</label><textarea id=notasEntrega maxlength=600>${E(O.notasEntrega)}</textarea>
+ <label class=f style="display:flex">Fotos de entrega<span class=cnt id=cout style="margin-left:auto;color:var(--tx2)"></span></label>${guardadas(nOut)}${fb('out')}
  <button class="btn r" onclick="cancelar()">${ic('ban')}<span>Cancelar esta orden</span></button></div>
- <div class=card><div class=sec>${ic('send')}Avisar e imprimir</div><p class=nota style="margin-top:2px">Guarda primero los cambios. WhatsApp y SMS abren el mensaje listo para enviar.</p>${btns()}</div>`:''}
- <button class=btn id=sv onclick="principal()">${id&&O.pdf?ic('file')+'<span>Previsualizar PDF</span>':ic('save')+'<span>Guardar y generar PDF</span>'}</button><button class="btn s" onclick="history.back()">Cancelar</button><div id=msg></div>`);
+ <div class=lbl>Avisar e imprimir</div>
+ <div class=card><p class=hint>Guarda primero los cambios. WhatsApp y SMS abren el mensaje listo para enviar.</p>${btns()}</div>`:''}
+ <button class=btn id=sv onclick="principal()">${id&&okId(O.pdf)?ic('file')+'<span>Previsualizar PDF</span>':ic('save')+'<span>Guardar y generar PDF</span>'}</button><div id=msg></div>`);
  O._n={in:nIn.length,out:nOut.length};calc();cnt();pintar()}
-const btns=()=>`<div class=acc><button class="btn s" onclick="wa()">${ic('msg')}<span>WhatsApp</span></button><button class="btn s" onclick="sms()">${ic('sms')}<span>SMS</span></button><button class="btn s" onclick="llamar()">${ic('phone')}<span>Llamar</span></button></div><button class="btn s" data-tk onclick="tk()">${ic('rcpt')}<span>${O.ticket?'Previsualizar ticket':'Generar ticket'}</span></button><div class=dos><button class="btn s m" onclick="prn('o')">${ic('prn')}<span>Imprimir orden</span></button><button class="btn s m" onclick="prn('t')">${ic('prn')}<span>Imprimir ticket</span></button></div>`;
-function principal(){if(O.id&&O.pdf&&!dirty)verArchivo(O.pdf,O.id+'.pdf');else save()}
+const btns=()=>`<div class=acc3 style="margin-top:14px"><button class="btn g" onclick="wa()">${ic('msg')}<span>WhatsApp</span></button><button class="btn g" onclick="sms()">${ic('sms')}<span>SMS</span></button><button class="btn g" onclick="llamar()">${ic('phone')}<span>Llamar</span></button></div><button class="btn s" data-tk onclick="tk()" style="margin-top:10px">${ic('rcpt')}<span>${okId(O.ticket)?'Previsualizar ticket':'Generar ticket'}</span></button><div class=row><button class="btn s" onclick="prn('o')">${ic('prn')}<span>Imprimir orden</span></button><button class="btn s" onclick="prn('t')">${ic('prn')}<span>Imprimir ticket</span></button></div>`;
+function principal(){if(O.id&&okId(O.pdf)&&!dirty)verArchivo(O.pdf,O.id+'.pdf');else save()}
 function cur(){const d={id:O.id};KS.forEach(k=>{const e=$('#'+k);d[k]=e?e.value:(O[k]||'')});return d}
 const num=d=>{const n=(d.ref1||'').replace(/\D/g,'');return n.length<=10?LADA+n:n};
 const txt=d=>`Hola ${d.cliente}, te informamos de ${taller().n} que tu equipo ${d.equipo} (orden ${d.id}) ya está listo. Puedes pasar a recogerlo. Resta por pagar: $${mx(deuda(d))}. ¡Gracias!`;
-const wa=()=>{const d=cur();abrirUrl('https://wa.me/'+num(d)+'?text='+qe(txt(d)))};
-const sms=()=>{const d=cur();abrirUrl('sms:+'+num(d)+'?body='+qe(txt(d)))};
+const wa=()=>{const d=cur();if(!(d.ref1||'').replace(/\D/g,''))return alert('No hay número en Referencia 1');abrirUrl('https://wa.me/'+num(d)+'?text='+qe(txt(d)))};
+const sms=()=>{const d=cur();if(!(d.ref1||'').replace(/\D/g,''))return alert('No hay número en Referencia 1');abrirUrl('sms:+'+num(d)+'?body='+qe(txt(d)))};
 const llamar=()=>{const n=(cur().ref1||'').replace(/\D/g,'');if(!n)return alert('No hay número en Referencia 1');abrirUrl('tel:'+n)};
 // Abre un PDF: en el APK se guarda en Descargas/ForeverCell y se abre; en web se abre en Drive.
-async function verArchivo(id,nombre){const m=t=>{const e=$('#msg');if(e)e.textContent=t};
- if(!AND){window.open('https://drive.google.com/file/d/'+id+'/view','_blank');return}
+async function verArchivo(id,nombre){const m=t=>{const e=$('#msg');if(e)e.textContent=t};if(!okId(id))return m('Ese archivo no es válido.');
+ if(!AND){window.open('https://drive.google.com/file/d/'+id+'/view','_blank','noopener');return}
  m('Abriendo PDF…');try{const b=await bajar(id);AND.guardarArchivo(nombre,'application/pdf',await b64(b));m('')}catch(e){m('Error: '+e.message)}}
-async function tk(){const m=t=>{const e=$('#msg');if(e)e.textContent=t};if(O.ticket){verArchivo(O.ticket,'ticket_'+O.id+'.pdf');return}m('Generando ticket…');
+async function tk(){const m=t=>{const e=$('#msg');if(e)e.textContent=t};if(okId(O.ticket)){verArchivo(O.ticket,'ticket_'+O.id+'.pdf');return}m('Generando ticket…');
  try{const r=await run('ticket',O.id);O.ticket=r.id;const x=R.find(o=>o.id===O.id);if(x){x.ticket=r.id;cache()}document.querySelectorAll('[data-tk] span').forEach(s=>s.textContent='Previsualizar ticket');m('');verArchivo(r.id,'ticket_'+O.id+'.pdf')}catch(e){m('Error: '+(e.message||e))}}
 function cancelar(){if(!confirm('¿Marcar esta orden como CANCELADA?'))return;$('#estado').value='Cancelado';touch();save()}
-function docHtml(d,t){const rs=deuda(d),lg=CFG.logo?`<img src="${CFG.logo}" style="height:${t=='t'?40:60}px"><br>`:'',ti=E(CFG.titulo||TALLER);
- if(t=='t'){const P=papel();return `<style>@page{size:${P}mm auto;margin:0}</style><div style="font-family:monospace;font-size:${P===80?12:11}px;width:${P===80?72:48}mm;margin:auto;padding:3mm 0;color:#000;overflow-wrap:anywhere"><div style="text-align:center">${lg}<b>${ti}</b><br>TICKET DE COMPRA<br>${E(d.id)} · ${E(d.fecha)}</div><hr>Cliente: ${E(d.cliente)}<br>Tel: ${E(d.ref1)}<br>Equipo: ${E(d.equipo)}<br>Servicio: ${E(d.falla)}<br>Dejó: ${E(d.accesorios)}<hr>Total: $${E(d.total)}<br>Anticipo: $${E(d.anticipo)}<br><b>Resta: $${rs}</b><hr><div style="text-align:center">Estado: ${E(d.estado)}<br>¡Gracias por su preferencia!</div></div>`;}
- const fi=js(O.fotosIn),fo=js(O.fotosOut),n=Math.max(fi.length,fo.length),w=n<=4?23.5:18.8,c=EC[d.estado]||'#000';
- const ph=a=>js(a).map(i=>img(i,`style="width:${w}%;aspect-ratio:1;object-fit:cover;margin:.5%;border:1px solid #000"`)).join('')||'<i>Sin fotos</i>',bx=(h,b)=>`<div style="border:1px solid #000;margin-bottom:8px;break-inside:avoid"><div style="border-bottom:1px solid #000;padding:5px 8px;font:bold 11px Arial">${h}</div><div style="padding:8px;font-size:13px">${b}</div></div>`;
- return `<style>@page{margin:0}</style><div style="font-family:Arial,sans-serif;color:#000;padding:7mm"><div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #000;padding-bottom:8px">${lg}<b style="font-size:22px;flex:1">${ti}</b><div style="text-align:right;font-size:11px">ORDEN DE SERVICIO<br><b style="font-size:18px">${E(d.id)}</b><br>${E(d.fecha)}</div></div><div style="margin:10px 0"><span style="border:2px solid ${c};color:${c};padding:3px 12px;font-size:15px;font-weight:bold">${E(d.estado).toUpperCase()}</span></div>
+function docHtml(d,t){const rs=deuda(d),lgu=logoOk(),lg=lgu?`<img src="${E(lgu)}" alt="" style="height:${t=='t'?40:60}px"><br>`:'',ti=E(CFG.titulo||TALLER);
+ if(t=='t'){const P=papel();return `<style>@page{size:${P}mm auto;margin:0}</style><div style="font-family:monospace;font-size:${P===80?12:11}px;width:${P===80?72:48}mm;margin:auto;padding:3mm 0;color:#000;overflow-wrap:anywhere"><div style="text-align:center">${lg}<b>${ti}</b><br>TICKET DE COMPRA<br>${E(d.id)} · ${E(d.fecha)}</div><hr>Cliente: ${E(d.cliente)}<br>Tel: ${E(d.ref1)}<br>Equipo: ${E(d.equipo)}<br>Servicio: ${E(d.falla)}<br>Dejó: ${E(d.accesorios)}<hr>Total: $${mx(d.total)}<br>Anticipo: $${mx(d.anticipo)}<br><b>Resta: $${mx(rs)}</b><hr><div style="text-align:center">Estado: ${E(d.estado)}<br>¡Gracias por su preferencia!</div></div>`;}
+ const fi=js(O.fotosIn),fo=js(O.fotosOut),n=Math.max(fi.length,fo.length),w=n<=4?23.5:18.8,c=own(EC,d.estado)?EC[d.estado]:'#000';
+ const ph=a=>a.map(i=>img(i,`style="width:${w}%;aspect-ratio:1;object-fit:cover;margin:.5%;border:1px solid #000"`)).join('')||'<i>Sin fotos</i>',bx=(h,b)=>`<div style="border:1px solid #000;margin-bottom:8px;break-inside:avoid"><div style="border-bottom:1px solid #000;padding:5px 8px;font:bold 11px Arial">${h}</div><div style="padding:8px;font-size:13px">${b}</div></div>`;
+ return `<style>@page{margin:0}</style><div style="font-family:Arial,sans-serif;color:#000;padding:7mm"><div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #000;padding-bottom:8px">${lg}<b style="font-size:22px;flex:1">${ti}</b><div style="text-align:right;font-size:11px">ORDEN DE SERVICIO<br><b style="font-size:18px">${E(d.id)}</b><br>${E(d.fecha)}</div></div><div style="margin:10px 0"><span style="border:2px solid ${c};color:${c};padding:3px 12px;font-size:15px;font-weight:bold">${E(String(d.estado||'').toUpperCase())}</span></div>
  <div style="display:flex;gap:8px"><div style="flex:1">${bx('CLIENTE',`<b>${E(d.cliente)}</b><br>Tel. 1: ${E(d.ref1)}<br>Tel. 2: ${E(d.ref2)}`)}</div><div style="flex:1">${bx('EQUIPO',`<b>${E(d.equipo)}</b><br>Motivo: ${E(d.falla)}<br>Dejó: ${E(d.accesorios)}`)}</div></div>
- ${bx('COBRO',`<div style="display:flex;text-align:center"><div style="flex:1">Total<br><b style="font-size:17px">$${E(d.total)}</b></div><div style="flex:1;border-left:1px solid #000">Anticipo<br><b style="font-size:17px">$${E(d.anticipo)}</b></div><div style="flex:1;border-left:1px solid #000;color:${rs>0?'#c00000':'#000'}">Adeudo<br><b style="font-size:19px">$${rs}</b></div></div>`)}
- ${bx('EVIDENCIA FOTOGRÁFICA',`<b>Al recibir (${fi.length})</b><br>${ph(O.fotosIn)}${fo.length||d.notasEntrega?`<br><b>Al entregar (${fo.length})</b> ${E(d.notasEntrega)}<br>${ph(O.fotosOut)}`:''}`)}</div>`}
+ ${bx('COBRO',`<div style="display:flex;text-align:center"><div style="flex:1">Total<br><b style="font-size:17px">$${mx(d.total)}</b></div><div style="flex:1;border-left:1px solid #000">Anticipo<br><b style="font-size:17px">$${mx(d.anticipo)}</b></div><div style="flex:1;border-left:1px solid #000;color:${rs>0?'#c00000':'#000'}">Adeudo<br><b style="font-size:19px">$${mx(rs)}</b></div></div>`)}
+ ${bx('EVIDENCIA FOTOGRÁFICA',`<b>Al recibir (${fi.length})</b><br>${ph(fi)}${fo.length||d.notasEntrega?`<br><b>Al entregar (${fo.length})</b> ${E(d.notasEntrega)}<br>${ph(fo)}`:''}`)}</div>`}
 let PRB=0;function pr(b){if(PRB)return;PRB=1;b.disabled=true;b.innerHTML=ic('prn')+'<span>Abriendo impresión…</span>';setTimeout(()=>{PRB=0;b.disabled=false;b.innerHTML=ic('prn')+'<span>Imprimir</span>'},5000);imprimir()}
-function prn(t){const d=Object.assign({},cur(),{fecha:O.fecha||''});history.pushState({},'');
- v(`<div class=noprint><div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button><div class=top-t><b>${t=='t'?'Ticket de compra':'Orden de servicio'}</b><div class=fecha>${ic('eye')}<span>Vista previa de impresión</span></div></div></div>
- <button class=btn id=prb onclick="pr(this)">${ic('prn')}<span>Imprimir</span></button><p class=nota style="margin-bottom:14px">${t=='t'?'Ticket de '+papel()+' mm. Impresora Bluetooth: en la ventana de impresión elige <b>RawBT</b>. El ancho se cambia en ⚙️ Ajustes.':'Así saldrá la hoja al imprimir.'}</p></div>
- <div class="card hoja${t=='t'?' tk':''}">${docHtml(d,t)}</div><div class=noprint><button class="btn s" onclick="history.back()">Volver</button></div>`);pintar()}
+// La vista previa se abre ENCIMA de la orden: al regresar, la orden sigue como la dejaste (antes te mandaba a la lista).
+function prn(t){if($('#prv'))return;const d=Object.assign({},cur(),{fecha:O.fecha||''});history.pushState({},'');
+ const w=document.createElement('div');w.id='prv';
+ w.innerHTML=`<div class=pw><div class="top noprint"><button class=back data-cerrar aria-label="Volver">${ic('back')}</button></div><div class=noprint><h1>${t=='t'?'Ticket de compra':'Orden de servicio'}</h1><p class=sub>${ic('eye')}<span>Vista previa de impresión</span></p>
+ <button class=btn id=prb>${ic('prn')}<span>Imprimir</span></button><p class=hint>${t=='t'?'Ticket de '+papel()+' mm. Impresora Bluetooth: en la ventana de impresión elige <b>RawBT</b>. El ancho se cambia en ⚙️ Ajustes.':'Así saldrá la hoja al imprimir.'}</p></div>
+ <div class="hoja${t=='t'?' tk':''}">${docHtml(d,t)}</div></div>`;
+ w.querySelector('[data-cerrar]').onclick=()=>history.back();w.querySelector('#prb').onclick=function(){pr(this)};
+ document.body.appendChild(w);fondoFijo(true);pintar()}
+function cerrarPrv(){const p=$('#prv');if(p)p.remove();fondoFijo(false)}
 function calc(){const r=deuda({total:$('#total').value,anticipo:$('#anticipo').value});$('#rest').innerHTML=`<span>Resta por pagar</span><b${r>0?' class=rojo':''}>$${mx(r)}</b>`}
 function cnt(){['in','out'].forEach(k=>{const e=$('#c'+k);if(e)e.textContent=(O._n[k]+NEW[k].length)+'/10';const g2=$('#n'+k);if(g2)g2.innerHTML=NEW[k].map((x,i)=>`<div><img src="${x.u}" alt=""><b class=x onclick="del('${k}',${i})">${ic('x')}</b></div>`).join('')})}
 const del=(k,i)=>{URL.revokeObjectURL(NEW[k][i].u);NEW[k].splice(i,1);cnt();touch()};
-async function add(inp,k){for(const f of inp.files){if(O._n[k]+NEW[k].length>=10){alert('Máximo 10 fotos');break}NEW[k].push({b:f,u:URL.createObjectURL(f)})}inp.value='';cnt();touch()}
-async function serie(k){if(O._n[k]+NEW[k].length>=10)return alert('Máximo 10 fotos');
- try{STM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:4096},height:{ideal:3072}}})}catch(e){return alert('La app no tiene permiso de cámara. Usa "Elegir archivos" o activa el permiso de cámara en los ajustes de la app.')}
- const d=document.createElement('div');d.id='cam';d.style.cssText='position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column';
- d.innerHTML=`<video id=vd autoplay playsinline muted style="flex:1;min-height:0;width:100%;object-fit:contain"></video><div style="padding:16px 18px 30px;display:flex;align-items:center;justify-content:space-between;background:#050a14;border-top:1px solid rgba(96,156,255,.2)"><b id=cc style="color:#fff;width:76px;font-size:17px"></b><button onclick="snap('${k}')" aria-label="Tomar foto" style="width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle,#fff 56%,#cfe6ff 58%);box-shadow:0 0 0 4px rgba(47,191,255,.55),0 0 26px rgba(47,191,255,.55);cursor:pointer"></button><button onclick="camOff()" class=btn style="width:76px;margin:0;padding:12px 0">Listo</button></div>`;
- document.body.appendChild(d);$('#vd').srcObject=STM;cc(k)}
+async function add(inp,k){for(const f of inp.files){if(!/^image\//.test(f.type||'image/'))continue;if(O._n[k]+NEW[k].length>=10){alert('Máximo 10 fotos');break}NEW[k].push({b:f,u:URL.createObjectURL(f)})}inp.value='';cnt();touch()}
+async function serie(k){if(O._n[k]+NEW[k].length>=10)return alert('Máximo 10 fotos');if($('#cam'))return;
+ try{STM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:4096},height:{ideal:3072}}})}catch(e){return alert('La app no tiene permiso de cámara. Usa "Galería" o activa el permiso de cámara en los ajustes de la app.')}
+ const d=document.createElement('div');d.id='cam';d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:99;display:flex;flex-direction:column';
+ d.innerHTML=`<video id=vd autoplay playsinline muted style="flex:1;min-height:0;width:100%;object-fit:contain"></video><div style="padding:18px 22px calc(26px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;background:#000"><b id=cc style="color:#fff;width:76px;font-size:17px;font-weight:600"></b><button onclick="snap('${k}')" aria-label="Tomar foto" style="width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #000;cursor:pointer"></button><button onclick="camOff()" style="width:76px;height:44px;border:0;border-radius:12px;background:var(--az);color:#fff;font-weight:700;font-size:16px;cursor:pointer">Listo</button></div>`;
+ document.body.appendChild(d);$('#vd').srcObject=STM;cc(k);barra('#000000')}
 const cc=k=>$('#cc').textContent=(O._n[k]+NEW[k].length)+'/10';
-function camOff(){STM&&STM.getTracks().forEach(t=>t.stop());const d=$('#cam');d&&d.remove();cnt();touch()}
-async function snap(k){if(SN)return;if(O._n[k]+NEW[k].length>=10)return alert('Máximo 10 fotos');SN=1;try{let b=null;
+function camOff(){STM&&STM.getTracks().forEach(t=>t.stop());STM=null;const d=$('#cam');d&&d.remove();barra(VBAR);cnt();touch()}
+async function snap(k){if(SN||!STM)return;if(O._n[k]+NEW[k].length>=10)return alert('Máximo 10 fotos');SN=1;try{let b=null;
  try{if(window.ImageCapture)b=await new ImageCapture(STM.getVideoTracks()[0]).takePhoto()}catch(e){}
  if(!b){const m=$('#vd'),c=document.createElement('canvas');c.width=m.videoWidth;c.height=m.videoHeight;c.getContext('2d').drawImage(m,0,0);b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.95))}
- NEW[k].push({b,u:URL.createObjectURL(b)});navigator.vibrate&&navigator.vibrate(40);cc(k)}finally{SN=0}}
+ if(!b)return;NEW[k].push({b,u:URL.createObjectURL(b)});navigator.vibrate&&navigator.vibrate(40);cc(k)}finally{SN=0}}
 // ----- Patrón de desbloqueo: una sola ventana a la vez; con el dedo (deslizar o tocar punto por punto) o con mouse; la página de atrás no se mueve -----
 let PATW=null;
 const leePat=s=>((String(s||'').match(/Patr[oó]n:\s*([\d-]+)/)||[])[1]||'').split('-').filter(Boolean).map(Number).filter(n=>n>=1&&n<=9);
 function fondoFijo(si){document.documentElement.style.overflow=si?'hidden':'';document.body.style.overflow=si?'hidden':''}
-function cerrarPat(){document.querySelectorAll('#pat').forEach(x=>x.remove());PATW=null;fondoFijo(false)}
+function cerrarPat(){document.querySelectorAll('#pat').forEach(x=>x.remove());PATW=null;fondoFijo(!!$('#prv'))}
 function pat(){
  if(PATW&&PATW.parentNode)return; // ya está abierta: no se abre otra encima
  cerrarPat();
  const lock=!!(O.id&&/Patr[oó]n:/.test(O.clave||''));PS=leePat($('#clave').value);
  const d=document.createElement('div');d.id='pat';
- d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,20,40,.6);z-index:99;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none';
- d.innerHTML='<div class=patc><div class=sec>'+ic(lock?'lock':'grid')+'Patrón de desbloqueo</div><p class=nota style="margin-top:4px">'+(lock?'Patrón guardado: no se puede modificar.':'Desliza el dedo o toca los puntos en orden. “Borrar” empieza de nuevo.')+'</p><canvas width="300" height="300"></canvas>'+(lock?'':'<div class=dos><button class="btn s" data-a="borrar">Borrar</button><button class="btn" data-a="usar">Usar patrón</button></div>')+'<button class="btn s" data-a="cerrar">Cerrar</button></div>';
+ d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(11,12,16,.45);z-index:99;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none';
+ d.innerHTML='<div class=patc role=dialog aria-label="Patrón de desbloqueo"><h3>'+ic(lock?'lock':'grid')+'Patrón de desbloqueo</h3><p class=hint style="margin-top:6px">'+(lock?'Patrón guardado: no se puede modificar.':'Desliza el dedo o toca los puntos en orden. “Borrar” empieza de nuevo.')+'</p><canvas width="300" height="300"></canvas>'+(lock?'':'<div class=row><button class="btn s" data-a="borrar">Borrar</button><button class="btn" data-a="usar" style="margin-top:10px">Usar patrón</button></div>')+'<button class="btn s" data-a="cerrar" style="margin-top:10px">Cerrar</button></div>';
  document.body.appendChild(d);PATW=d;fondoFijo(true);
  const c=d.querySelector('canvas'),g=c.getContext('2d'),dib=p=>drawPat(g,PS,p);dib();
  const pos=(x,y)=>{const r=c.getBoundingClientRect();return[(x-r.left)*300/r.width,(y-r.top)*300/r.height]};
@@ -799,14 +920,15 @@ const enMedio=(a,b)=>{const ra=Math.floor((a-1)/3),ca=(a-1)%3,rb=Math.floor((b-1
 function sumaPunto(p){for(let i=0;i<9;i++){const q=dot(i),n=i+1;if(Math.hypot(p[0]-q[0],p[1]-q[1])<42&&!PS.includes(n)){const u=PS[PS.length-1],m=u?enMedio(u,n):0;if(m&&!PS.includes(m))PS.push(m);PS.push(n);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}}
 function patOk(){if(PS.length<2)return alert('Dibuja el patrón uniendo al menos 2 puntos');$('#clave').value='Patrón: '+PS.join('-');cerrarPat();touch()}
 const dot=i=>[50+100*(i%3),50+100*Math.floor(i/3)];
-function drawPat(x,seq,p,bg){const az=bg?'#1769aa':'#1f6feb';x.clearRect(0,0,300,300);if(bg){x.fillStyle='#fff';x.fillRect(0,0,300,300)}x.strokeStyle=az;x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.beginPath();seq.forEach((n,j)=>{const q=dot(n-1);j?x.lineTo(...q):x.moveTo(...q)});if(p&&seq.length)x.lineTo(...p);x.stroke();
- for(let i=0;i<9;i++){const q=dot(i),k=seq.indexOf(i+1);x.beginPath();x.arc(q[0],q[1],k>=0?16:9,0,7);x.fillStyle=k>=0?az:'#9fb2c6';x.fill();if(k>=0){x.fillStyle='#fff';x.font='bold 16px Arial';x.textAlign='center';x.fillText(k+1,q[0],q[1]+6)}}}
+function drawPat(x,seq,p,bg){const az=bg?'#1d4ed8':'#2b5cff';x.clearRect(0,0,300,300);if(bg){x.fillStyle='#fff';x.fillRect(0,0,300,300)}x.strokeStyle=az;x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.beginPath();seq.forEach((n,j)=>{const q=dot(n-1);j?x.lineTo(...q):x.moveTo(...q)});if(p&&seq.length)x.lineTo(...p);x.stroke();
+ for(let i=0;i<9;i++){const q=dot(i),k=seq.indexOf(i+1);x.beginPath();x.arc(q[0],q[1],k>=0?16:9,0,7);x.fillStyle=k>=0?az:'#c6cad1';x.fill();if(k>=0){x.fillStyle='#fff';x.font='bold 16px Arial';x.textAlign='center';x.fillText(k+1,q[0],q[1]+6)}}}
 function patBlob(seq){return new Promise(ok=>{const c=document.createElement('canvas');c.width=c.height=300;drawPat(c.getContext('2d'),seq,null,1);c.toBlob(ok,'image/png')})}
 // ----- Visor de fotos (solo ver: deslizar, pellizcar, calidad original) -----
-function ver(id){history.pushState({},'');const L=js(O.fotosIn).concat(js(O.fotosOut)),d=document.createElement('div');let n=Math.max(0,L.indexOf(id));d.id='vw';d.style.cssText='position:fixed;inset:0;background:#000;z-index:99;touch-action:none;overflow:hidden';
- const bt='position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;line-height:1;background:rgba(16,28,52,.65);border:1px solid rgba(130,170,255,.28);padding:10px 14px 14px;border-radius:16px';
- d.innerHTML=`<img id=vi style="position:absolute;top:50%;left:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%)"><div onclick="history.back()" style="position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;background:rgba(16,28,52,.9);border:1px solid rgba(130,170,255,.28);padding:9px 14px;border-radius:20px">${ic('x')}Cerrar</div><div id=vc style="position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;color:#fff;font-weight:700"></div><div id=vp style="${bt};left:6px">‹</div><div id=vn style="${bt};right:6px">›</div><div id=vt style="position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:12px">Desliza para cambiar de foto · pellizca para acercar</div>`;
- document.body.appendChild(d);
+function cerrarVisor(){const d=$('#vw');if(d)d.remove();barra(VBAR)}
+function ver(id){if($('#vw'))return;history.pushState({},'');const L=js(O.fotosIn).concat(js(O.fotosOut)),d=document.createElement('div');let n=Math.max(0,L.indexOf(id));d.id='vw';d.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:99;touch-action:none;overflow:hidden';
+ const bt='position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:30px;line-height:1;background:rgba(255,255,255,.14);padding:10px 14px 13px;border-radius:14px;cursor:pointer';
+ d.innerHTML=`<img id=vi alt="" style="position:absolute;top:50%;left:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%)"><div onclick="history.back()" style="position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;align-items:center;gap:6px;color:#fff;font-weight:600;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:12px;cursor:pointer">${ic('x')}Cerrar</div><div id=vc style="position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;color:#fff;font-weight:600"></div><div id=vp style="${bt};left:8px">‹</div><div id=vn style="${bt};right:8px">›</div><div id=vt style="position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:12px">Desliza para cambiar de foto · pellizca para acercar</div>`;
+ document.body.appendChild(d);barra('#000000');
  const im=$('#vi'),Q=new Map();let s=1,x=0,y=0,d0=0,s0=1,sx=0,sy=0;
  const ap=()=>im.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${s})`;
  const show=k=>{n=Math.min(L.length-1,Math.max(0,k));s=1;x=y=0;ap();const me=n,fid=L[n],vivo=()=>me===n&&$('#vi')===im;$('#vc').textContent=(n+1)+' / '+L.length;let hi=false;
@@ -815,7 +937,7 @@ function ver(id){history.pushState({},'');const L=js(O.fotosIn).concat(js(O.foto
  $('#vp').onclick=e=>{e.stopPropagation();show(n-1)};$('#vn').onclick=e=>{e.stopPropagation();show(n+1)};
  d.onpointerdown=e=>{Q.set(e.pointerId,[e.clientX,e.clientY]);if(Q.size==1){sx=e.clientX;sy=e.clientY}if(Q.size==2){const[a,b]=[...Q.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);s0=s}};
  d.onpointermove=e=>{if(!Q.has(e.pointerId))return;const o=Q.get(e.pointerId);Q.set(e.pointerId,[e.clientX,e.clientY]);
-  if(Q.size==2){const[a,b]=[...Q.values()];s=Math.min(10,Math.max(1,s0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0))}else if(s>1){x+=e.clientX-o[0];y+=e.clientY-o[1]}ap()};
+  if(Q.size==2){const[a,b]=[...Q.values()];s=Math.min(10,Math.max(1,s0*Math.hypot(a[0]-b[0],a[1]-b[1])/(d0||1)))}else if(s>1){x+=e.clientX-o[0];y+=e.clientY-o[1]}ap()};
  d.onpointerup=d.onpointercancel=e=>{const one=Q.size==1;Q.delete(e.pointerId);if(one&&s<=1){const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(n+(dx<0?1:-1))}if(s<=1){s=1;x=y=0;ap()}};
  d.ondblclick=()=>{s=s>1?1:3;x=y=0;ap()};show(n)}
 // ----- Guardar -----
@@ -830,14 +952,17 @@ async function save(){const d=cur();
   await Promise.all([w(),w(),w()]);
   m('Generando PDF…');const x=await run('pdf',g0.id,add);
   Object.assign(O,d,{id:g0.id,fecha:x.fecha,fotosIn:x.fotosIn,fotosOut:x.fotosOut,pdf:x.pdfId,ticket:'',patron:x.patron});
-  run('lista').then(l=>{R=l;cache()}).catch(()=>{});done(x)}
- catch(e){m('Error: '+(e.message||e));$('#sv').disabled=false}}
-function done(x){v(`<div class="card listo"><div class=ok>${ic('check')}</div><h3>${E(x.id)} guardada</h3><p class=nota style="margin:0">La orden quedó guardada en tu Google Drive.</p></div><div class=card><div class=sec>${ic('send')}Avisar e imprimir</div>${btns()}</div><button class="btn s" onclick="history.back()">${ic('back')}<span>Volver a órdenes</span></button><div id=msg></div>`)}
+  EDIT=false;run('lista').then(l=>{R=l;cache()}).catch(()=>{});done(x)}
+ catch(e){m('Error: '+(e.message||e));const b=$('#sv');if(b)b.disabled=false}}
+function done(x){v(`<div class=top><button class=back onclick="history.back()" aria-label="Volver">${ic('back')}</button></div>
+ <div class="card listo" style="margin-top:22px"><div class=ok>${ic('check')}</div><h2>${E(x.id)} guardada</h2><p class=hint style="margin:0">La orden quedó guardada en tu Google Drive.</p></div>
+ <div class=lbl>Avisar e imprimir</div><div class=card>${btns()}</div>
+ <button class="btn s" onclick="history.back()">${ic('back')}<span>Volver a órdenes</span></button><div id=msg></div>`)}
 
 // ===== Arranque =====
 (function(){const vp=ls.get('ver','');if(vp&&vp!==VER)setTimeout(()=>aviso('✨ La app se actualizó a la versión más reciente'),900);ls.set('ver',VER)})();
-$('#hb').innerHTML=ic('gear');
+$('#hb').innerHTML=ic('gear');$('#fab').innerHTML=ic('plus')+'<span>Nueva orden</span>';
 try{history.scrollRestoration='manual'}catch(e){} // al cerrar el patrón, el visor o la cámara con "atrás", la página no brinca hasta arriba
 history.replaceState({},'');cargarCuenta();
-if(EMAIL&&(AND||(TOK.t&&Date.now()<TOK.exp-60e3)))entrar(false);else login();
+if(EMAIL&&(AND||(TOK.t&&Date.now()<TOK.exp-60e3))){v(`<div class=vacio>${ic('refresh','gira')}<b>Conectando con Google…</b></div>`,{hdr:1,blanco:1});entrar(false)}else login();
 </script></body></html>
