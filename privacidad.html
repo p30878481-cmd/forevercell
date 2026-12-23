@@ -1,66 +1,65 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 <title>Aviso de privacidad · Forever Cell</title>
 <style>
-:root{--az:#2b5cff;--tx:#0b0c10;--tx2:#6b7280;--bd:#ececef;--gr2:#f7f8fa}
-*{box-sizing:border-box}
-html{background:var(--gr2)}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-main{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:12px}
-.back{width:44px;height:44px;flex:none;border-radius:13px;border:1px solid var(--bd);background:#fff;color:var(--tx);display:flex;align-items:center;justify-content:center;text-decoration:none}
-.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.marca{font-weight:600;font-size:17px;letter-spacing:-.2px}
-h1{font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:1.15;margin:22px 0 4px}
-.sub{margin:0 0 18px;color:var(--tx2);font-size:14px}
-.lbl{font-size:13px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px;margin:22px 4px 8px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:16px 18px}
-p,li{font-size:15px;margin:0}
-p+p{margin-top:10px}
-ul{margin:0;padding-left:20px}li+li{margin-top:6px}
-b{font-weight:600}
-a{color:var(--az);text-decoration:none;font-weight:500}
-.btn{display:flex;align-items:center;justify-content:center;height:52px;margin-top:24px;border-radius:14px;background:var(--tx);color:#fff;font-size:16px;font-weight:600}
-</style></head><body>
-<main>
-<div class="top"><a class="back" href="index.html" aria-label="Volver a la app"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a><span class="marca">Forever Cell</span></div>
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;word-wrap:break-word;font-family:Figtree,Roboto,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5;color:#14151a}
+main{max-width:640px;margin:0 auto;padding:14px 20px 40px}
+.red{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-left:-6px;border-radius:50%;background:#f5f6f8;color:#14151a}
+.red svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:14px 0 2px;font-size:28px;font-weight:500;letter-spacing:-.5px;line-height:1.2}
+.sub{margin:0 0 18px;color:#5f6470;font-size:14px}
+section{margin:0 -10px 12px;padding:16px 18px 18px;border-radius:26px}
+h2{margin:0 0 8px;font-size:17px;font-weight:500}
+p{margin:0}p+p{margin-top:10px}
+ul{margin:0;padding-left:18px}li+li{margin-top:7px}
+b{font-weight:500}
+a{color:#2746c7;word-break:break-word}
+.c0{background:#dfe8ff}.c1{background:#ffebc8}.c2{background:#e8dfff}.c3{background:#d8f2df}.c4{background:#ffdfdb}.c5{background:#d3f0f2}.cg{background:#f5f6f8}
+.btn{display:block;margin-top:22px;padding:15px 20px;border-radius:30px;background:#14151a;color:#fff;text-align:center;text-decoration:none;font-weight:500}
+</style></head><body><main>
+<a class="red" href="index.html" aria-label="Volver a la app"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
 <h1>Aviso de privacidad</h1>
-<p class="sub">App “Forever Cell · Reparaciones” · última actualización: diciembre de 2026</p>
-<div class="card"><p>Esta app sirve para que el taller Forever Cell lleve el control de las órdenes de reparación de celulares. Aquí explicamos qué datos usa, dónde se guardan y cómo quitarle el acceso.</p></div>
+<p class="sub">Forever Cell · Reparaciones. Última actualización: diciembre de 2026</p>
 
-<div class="lbl">Qué datos se registran</div>
-<div class="card"><ul>
-<li>Datos del cliente: nombre y hasta dos teléfonos de referencia.</li>
-<li>Datos del equipo: marca y modelo, motivo de la reparación y lo que dejó el cliente (SIM, memoria, cargador, etc.).</li>
-<li>PIN, contraseña o patrón del teléfono, solo para hacer pruebas al equipo. No aparecen en el ticket ni en la orden impresa que se entrega al cliente.</li>
-<li>Montos: total, anticipo y adeudo.</li>
-<li>Fotos de cómo llegó y cómo se entregó el equipo, y los PDF de la orden y del ticket.</li>
-</ul></div>
+<section class="cg"><p>Con esta app el taller Forever Cell lleva sus órdenes de reparación y sus cortes de caja. Aquí se explica qué datos usa, dónde se guardan y cómo quitarle el acceso.</p></section>
 
-<div class="lbl">Dónde se guardan</div>
-<div class="card">
-<p>Todo se guarda únicamente en el Google Drive de la cuenta de Google con la que se inicia sesión: una hoja de cálculo llamada “Reparaciones - Órdenes” y una carpeta llamada “Reparaciones” con las fotos y los PDF.</p>
-<p>La app no tiene servidor propio: no envía, vende ni comparte estos datos con nadie. Solo se comunica con Google (Drive y Hojas de cálculo) para leer y guardar la información. Las órdenes se borran solas al cumplir 365 días.</p></div>
+<section class="c0"><h2>Qué se registra</h2><ul>
+<li>Del cliente: nombre y hasta dos teléfonos.</li>
+<li>Del equipo: marca y modelo, qué le falla, qué accesorios dejó y fotos de cómo llegó y cómo se entregó.</li>
+<li>PIN, contraseña o patrón del equipo, solo para poder probarlo. No sale en el ticket ni en la orden impresa, y tampoco en el PDF a menos que el taller lo active en Ajustes.</li>
+<li>Dinero: total, pagos en efectivo y por transferencia, gastos, deudas y cortes del día y de la semana.</li>
+</ul></section>
 
-<div class="lbl">Permisos de Google que pide</div>
-<div class="card"><ul>
-<li><b>Google Drive</b>: para encontrar la hoja y la carpeta que ya existen y para guardar órdenes, fotos y PDF. La app solo trabaja con la hoja “Reparaciones - Órdenes” y la carpeta “Reparaciones”.</li>
-<li><b>Correo electrónico</b>: solo para mostrar con qué cuenta se inició sesión.</li>
-</ul></div>
+<section class="c3"><h2>Dónde se guarda</h2>
+<p>En el Google Drive de la cuenta con la que entra el taller: la hoja “Reparaciones - Órdenes” y la carpeta “Reparaciones”, con las fotos y los PDF. No hay otro servidor: los datos no se venden ni se comparten con nadie.</p>
+<p>En el celular queda una copia de la lista para poder abrir sin internet. Se borra al cerrar sesión o al desinstalar la app.</p>
+<p>Las órdenes ya pagadas se borran solas después de 365 días.</p></section>
 
-<div class="lbl">Cómo quitar el acceso</div>
-<div class="card"><ul>
-<li>Dentro de la app: Ajustes (el engrane) → “Cerrar sesión o cambiar de cuenta”.</li>
-<li>Desde tu cuenta de Google: entra a <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, busca la app y toca “Borrar todas las conexiones” o “Quitar acceso”.</li>
-<li>Para borrar los datos, elimina la hoja “Reparaciones - Órdenes” y la carpeta “Reparaciones” de tu Google Drive.</li>
-</ul></div>
+<section class="c1"><h2>Con quién se conecta</h2><ul>
+<li><b>Google Drive y Hojas de cálculo</b>: para leer y guardar lo anterior. La app solo usa esa hoja y esa carpeta.</li>
+<li><b>Correo electrónico</b>: solo para saber con qué cuenta se entró.</li>
+<li><b>La página del taller en GitHub</b>: solo para ver si hay una versión nueva de la app. Ahí no se manda ningún dato.</li>
+</ul></section>
 
-<div class="lbl">Clientes del taller</div>
-<div class="card"><p>Si eres cliente y quieres consultar, corregir o borrar tus datos, pídelo directamente en el taller Forever Cell.</p></div>
+<section class="c5"><h2>Permisos del celular</h2><ul>
+<li><b>Cámara</b>: para tomar las fotos de los equipos, únicamente cuando se abre la cámara dentro de la app.</li>
+<li><b>Instalar actualizaciones</b>: para que la app se pueda actualizar a sí misma.</li>
+</ul></section>
+
+<section class="c2"><h2>Cómo quitar el acceso</h2><ul>
+<li>En la app: Ajustes, “Cerrar sesión o cambiar de cuenta”.</li>
+<li>En tu cuenta de Google: entra a <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, busca la app y quítale el acceso.</li>
+<li>Para borrar los datos, elimina de tu Google Drive la hoja “Reparaciones - Órdenes” y la carpeta “Reparaciones”.</li>
+</ul></section>
+
+<section class="c4"><h2>Si eres cliente del taller</h2><p>Para consultar, corregir o borrar tus datos, pídelo directamente en Forever Cell.</p></section>
 
 <a class="btn" href="index.html">Volver a la app</a>
 </main></body></html>
