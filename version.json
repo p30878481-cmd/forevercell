@@ -1,15 +1,15 @@
 {
     "app": "com.forevercell.reparaciones",
-    "version": 513316,
+    "version": 513371,
     "nombre": "3.0 (23-dic-2026)",
     "archivo": "ForeverCell.apk",
-    "sha256": "494b97b025f1827d5d5a6616ab940180b49edf16f3f7cd0c822d6227d5e35330",
+    "sha256": "19d5eecf698fdfb2012ca06f575c5cd122a16200e6f703f1a1a1bea9a72e5523",
     "tamano": 426382,
     "minSdk": 24,
     "nativo": "b53304ee8bc124e5",
-    "web": 513316,
+    "web": 513371,
     "web_sha256": "ce459846d4dede3dcd752d735386f7034c07c69a6242fcf35a4a8d5cc79d8c55",
-    "fecha": "2026-12-23 11:16",
+    "fecha": "2026-12-23 06:11",
     "novedades": "Dise\u00f1o nuevo con tarjetas, cortes del d\u00eda y de la semana, y abre al instante.",
-    "firma": "X0Bu/BHyVPcIjY9XwbIgmm2vkzAuM4G1GYXL25w1YT54OuWWQfsAXFqX72SJlZW6qT+2Tv8UsTSSLlMG6U2ehvnBbBMEzVnlEfz3WQqXX5uegdJiBdJv8ioirWtVuZKsUdSxi/oKdwUQyMlcSCYTJ2Aw7Cq+/VmIKVCpnRO5zenqtaa3Eq+WbjV0zKAeF6fgoYswxinx35jLOUWVjXJLhE9p2TdM3wXYG9G/+dwEkmNCzftUn8J+9YHPvW8gcwUfOLf94qaybS8v8diTIFn7rnQxLiKqGc07RyYn+gR7rLrFdvyW4u/TZgseH4Dj0Wwyi/STgL2Zns2nEC59AOMrdw=="
+    "firma": "IhHVnJihJZhmgwZVEnnsCu2b5KOLNVNS5en+2CaGNrDq7zfySxZyVDL20WCWY0dingpK8KqDP/HFpheNB9eTuzWHpDnjwYGwy+/HtPRAGZ0n0GURUK75RZV0czYHlOiV/9lQT0fwwyji3mVut5zm2VIdWmDrrQy5nY1h+Mj0P7jRWFhGV+g/Kgyjwe2RhBWPRYvs6JCsyheBd78DkTea9MDsAm9hT5uRJ7gU7aD+6oZxAmZLNoumfLqGacE6Fato9p5wfp0Cty63QFvggNLMTYDFwsnui7/JhX/5+CF0k8utxNsBFEOso0xgVgoEGWI9Hk345Wb7JK70RGaRYUkX4Q=="
 }
